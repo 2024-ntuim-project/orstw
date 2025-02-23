@@ -1,6 +1,6 @@
 # solver.py
 from ortools.linear_solver import pywraplp
-from solution import Solution
+from orstw.solution import Solution
 
 
 class ProductionSolver:

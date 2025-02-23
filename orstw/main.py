@@ -1,6 +1,6 @@
 # main.py
-from solver import ProductionSolver
-from testcase import TestCase
+from orstw.solver import ProductionSolver
+from orstw.testcase import TestCase
 
 
 def main():
