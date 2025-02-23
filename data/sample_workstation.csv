@@ -1,0 +1,6 @@
+workstation_id,workstation_name,workstation_worktime
+0,裁切,28800
+1,沖孔,28800
+2,裝配,28800
+3,組立,28800
+4,包裝,28800
