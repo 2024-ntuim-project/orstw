@@ -178,3 +178,88 @@ class ProductionSolver:
             return sol
         else:
             return None
+
+
+class NewProductionSolverV1:
+    def __init__(self, data):
+        self.data = data
+        self.solver = pywraplp.Solver.CreateSolver("CBC")
+        if not self.solver:
+            raise Exception("Solver not found.")
+        self.vars = {}
+
+    def build_model(self):
+        d = self.data
+        solver = self.solver
+        # Define index sets
+        I = range(d["n_orders"])
+        T = range(d["n_periods"])
+        S = range(d["n_stations"] + 1)
+        # We have n_stations stations and a technical constraint station
+        # i.e. original stations 0,1,2,3,4 would become 0,a,b,2,3,4
+        # to formulate technical constraint station
+        self.sets = {"I": I, "T": T, "S": S}
+
+        # Decision Variables:
+        # x[i,t,s]: to spend how much time in i-th order at s-th station in t-th period in minutes
+        self.x = {}
+        for i in I:
+            for t in T:
+                for s in S:
+                    self.x[i, t, s] = solver.NumVar(
+                        0, solver.infinity(), f"x_{i}_{t}_{s}"
+                    )
+
+        # h[i,t,s]: The maximum allowed time to spend in i-th order at s-th station in t-th period in minutes
+        self.h = {}
+        for i in I:
+            for t in T:
+                for s in S:
+                    self.h[i, t, s] = solver.NumVar(
+                        0, solver.infinity(), f"h_{i}_{t}_{s}"
+                    )
+        # c[i,t]: binary variable indicating order delivery period
+        self.c = {}
+        for i in I:
+            for t in T:
+                self.c[i, t] = solver.IntVar(0, 1, f"c_{i}_{t}")
+
+        # y[i,t,s]: binary indicator for production
+        self.y = {}
+        for i in I:
+            for t in T:
+                for s in S:
+                    self.y[i, t, s] = solver.IntVar(0, 1, f"y_{i}_{t}_{s}")
+
+        # z[i] and w[i]: auxiliary variables for early/late delivery penalties
+        self.z = {}
+        self.w = {}
+        for i in I:
+            self.z[i] = solver.NumVar(0, solver.infinity(), f"z_{i}")
+            self.w[i] = solver.NumVar(0, solver.infinity(), f"w_{i}")
+
+        # Constraints:
+        # (1) Production time constraint for each order. For order i at station s, the total time spent in all periods should be equal to the total time needed
+        for i in I:
+            for s in S:
+                solver.Add(sum(self.x[i, t, s] for t in T) == d["R"][(i, s)])
+
+        # (2) Production time constraint for each station. For station s, the total time spent in all orders at period t should be less than the total time available
+        for s in S:
+            for t in T:
+                solver.Add(sum(self.x[i, t, s] for i in I) <= 60 * 8)
+
+        # (3) Production time constraint for each order at each station. For order i at station s, the total time spent in all periods should be less than the maximum allowed time
+        for i in I:
+            for s in S:
+                for t in T:
+                    solver.Add(self.x[i, t, s] <= self.h[i, t, s])
+        
+        # (4) Linking production to binary indicator.
+        for i in I:
+            for s in S:
+                for t in T:
+                    solver.Add(self.x[i, t, s] <= d["M_val"] * self.y[i, t, s])
+        
+        # (5) Constraint to the maximum allowed time, a order could be worked on a station s in period t if and only if the order has done the previous station in the previous period
+        

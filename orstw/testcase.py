@@ -3,7 +3,7 @@ class TestCase:
     @staticmethod
     def get_sample_data(case_id=0):
         """Get sample data for different test cases.
-        
+
         Args:
             case_id (int): Test case identifier
                 0: Small test case (default)
@@ -99,4 +99,51 @@ class TestCase:
             "M_val": 3000.0,
             "alpha": 1.5,
             "beta": 2.0,
+        }
+
+
+class NewTestcaseV1:
+    @staticmethod
+    def get_sample_data(case_id=0):
+        """Get sample data for different test cases.
+
+        Args:
+            case_id (int): Test case identifier
+                0: Small test case (default)
+                1: Medium-sized test case
+                2: Large test case
+        """
+        if case_id == 0:
+            # Small test case (original)
+            return NewTestcaseV1._get_small_case()
+        elif case_id == 1:
+            raise NotImplementedError("Medium case not implemented yet.")
+        elif case_id == 2:
+            raise NotImplementedError("Large case not implemented yet.")
+        else:
+            raise ValueError(f"Unknown case_id: {case_id}")
+
+    @staticmethod
+    def _get_small_case():
+        n_orders = 5
+        n_periods = 20
+        n_stations = 5
+        I = range(n_orders)
+        S = range(n_stations)
+        return {
+            "n_orders": n_orders,
+            "n_periods": n_periods,
+            "n_stations": n_stations,
+            "D": {i: i + 4 for i in I},  # Different due dates for each order
+            "R": {
+                (i, s): 15.0 for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "T": {i: i % 2 for i in I},
+            # Technical constraint for each order, 0 means it could be completed in station 1-1, 1 means it could be completed in station 1-2
+            "H": {s: 75.0 for s in S},  # Maximum inventory level at each station
+            "V": {
+                (i, s): 10.0 for i in I for s in S
+            },  # Volume of each order at each station
+            "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery
+            "Q_penalty": {i: 25.0 for i in I},  # Penalty for late delivery
         }
