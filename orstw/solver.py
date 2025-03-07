@@ -194,7 +194,7 @@ class NewProductionSolverV1:
         # Define index sets
         I = range(d["n_orders"])
         T = range(d["n_periods"])
-        S = range(d["n_stations"] + 1)
+        S = range(d["n_stations"])
         # We have n_stations stations and a technical constraint station
         # i.e. original stations 0,1,2,3,4 would become 0,a,b,2,3,4
         # to formulate technical constraint station

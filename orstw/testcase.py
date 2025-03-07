@@ -138,12 +138,7 @@ class NewTestcaseV1:
             "R": {
                 (i, s): 15.0 for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
-            "T": {i: i % 2 for i in I},
-            # Technical constraint for each order, 0 means it could be completed in station 1-1, 1 means it could be completed in station 1-2
-            "H": {s: 75.0 for s in S},  # Maximum inventory level at each station
-            "V": {
-                (i, s): 10.0 for i in I for s in S
-            },  # Volume of each order at each station
+            "T": {(i, s): 1 for i in I for s in S}, # Indicates technology constraint, (i,s) == 1 means i-th order can be processed at s-th station
             "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery
             "Q_penalty": {i: 25.0 for i in I},  # Penalty for late delivery
         }
