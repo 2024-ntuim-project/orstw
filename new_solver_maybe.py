@@ -106,10 +106,8 @@ for t in range(num_time_periods - 1):
             solver.Add(h_prev[t + 1, s, j] == h_next[t, s, j])
 
 # 定義目標函數
-objective = (
-    sum(t * c[0, t] for t in range(num_time_periods))
-    + alpha * sum(P[i] * z[i] for i in range(num_orders))
-    + beta * sum(Q[i] * w[i] for i in range(num_orders))
+objective = alpha * sum(P[i] * z[i] for i in range(num_orders)) + beta * sum(
+    Q[i] * w[i] for i in range(num_orders)
 )
 solver.Minimize(objective)
 
