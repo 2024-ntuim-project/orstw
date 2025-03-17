@@ -131,7 +131,7 @@ class NewTestcaseV1:
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
-        return {
+        param = {
             "n_orders": n_orders,
             "n_stations": n_stations,
             "n_periods": n_periods,
@@ -142,9 +142,6 @@ class NewTestcaseV1:
             "R": {
                 (i, s): 100.0 for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
-            "T": {
-                (i, s): 1 for i in I for s in S
-            },  # Indicates technology constraint, (i,s) == 1 means i-th order can be processed at s-th station
             "alpha": 1.0,  # Weight for early delivery penalty
             "beta": 1.0,  # Weight for late delivery penalty
             "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery
@@ -160,3 +157,20 @@ class NewTestcaseV1:
             ],  # can directly transfer to next stage is delta[s] == 0
             "M_val": 20000000.0,  # Big M value for binary indicator
         }
+
+        # Technical constraints
+        for i in I:
+            if i % 4 == 0:
+                param["R"][(i, 1)] = 0.0
+                param["R"][(i, 3)] = 0.0
+            elif i % 4 == 1:
+                param["R"][(i, 1)] = 0.0
+                param["R"][(i, 4)] = 0.0
+            elif i % 4 == 2:
+                param["R"][(i, 2)] = 0.0
+                param["R"][(i, 3)] = 0.0
+            elif i % 4 == 3:
+                param["R"][(i, 2)] = 0.0
+                param["R"][(i, 4)] = 0.0
+
+        return param
