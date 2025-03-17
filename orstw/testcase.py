@@ -125,20 +125,38 @@ class NewTestcaseV1:
 
     @staticmethod
     def _get_small_case():
-        n_orders = 5
-        n_periods = 20
-        n_stations = 5
+        n_orders = 10
+        n_stations = 7
+        n_periods = 30
+        minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
         return {
             "n_orders": n_orders,
-            "n_periods": n_periods,
             "n_stations": n_stations,
-            "D": {i: i + 4 for i in I},  # Different due dates for each order
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: i * 720 for i in I
+            },  # Different due date in minutes for each order
             "R": {
-                (i, s): 15.0 for i in I for s in S
+                (i, s): 100.0 for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
-            "T": {(i, s): 1 for i in I for s in S}, # Indicates technology constraint, (i,s) == 1 means i-th order can be processed at s-th station
+            "T": {
+                (i, s): 1 for i in I for s in S
+            },  # Indicates technology constraint, (i,s) == 1 means i-th order can be processed at s-th station
+            "alpha": 1.0,  # Weight for early delivery penalty
+            "beta": 1.0,  # Weight for late delivery penalty
             "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery
             "Q_penalty": {i: 25.0 for i in I},  # Penalty for late delivery
+            "delta": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1,
+            ],  # can directly transfer to next stage is delta[s] == 0
+            "M_val": 20000000.0,  # Big M value for binary indicator
         }

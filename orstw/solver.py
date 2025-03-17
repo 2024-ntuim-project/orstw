@@ -180,86 +180,267 @@ class ProductionSolver:
             return None
 
 
-class NewProductionSolverV1:
+class NewProductionSolverV1(ProductionSolver):
     def __init__(self, data):
-        self.data = data
-        self.solver = pywraplp.Solver.CreateSolver("CBC")
-        if not self.solver:
-            raise Exception("Solver not found.")
-        self.vars = {}
+        super().__init__(data)
 
     def build_model(self):
         d = self.data
         solver = self.solver
         # Define index sets
         I = range(d["n_orders"])
-        T = range(d["n_periods"])
         S = range(d["n_stations"])
-        # We have n_stations stations and a technical constraint station
-        # i.e. original stations 0,1,2,3,4 would become 0,a,b,2,3,4
-        # to formulate technical constraint station
-        self.sets = {"I": I, "T": T, "S": S}
+        self.sets = {"I": I, "S": S}
 
         # Decision Variables:
-        # x[i,t,s]: to spend how much time in i-th order at s-th station in t-th period in minutes
-        self.x = {}
-        for i in I:
-            for t in T:
-                for s in S:
-                    self.x[i, t, s] = solver.NumVar(
-                        0, solver.infinity(), f"x_{i}_{t}_{s}"
-                    )
 
-        # h[i,t,s]: The maximum allowed time to spend in i-th order at s-th station in t-th period in minutes
-        self.h = {}
-        for i in I:
-            for t in T:
-                for s in S:
-                    self.h[i, t, s] = solver.NumVar(
-                        0, solver.infinity(), f"h_{i}_{t}_{s}"
-                    )
-        # c[i,t]: binary variable indicating order delivery period
+        # c[i, s]: completion time of order i on stage s
+
         self.c = {}
         for i in I:
-            for t in T:
-                self.c[i, t] = solver.IntVar(0, 1, f"c_{i}_{t}")
+            for s in S:
+                self.c[i, s] = solver.NumVar(0, solver.infinity(), f"c_{i}_{s}")
 
-        # y[i,t,s]: binary indicator for production
+        # y[i, j, s]: binary indicator if order i precedes order j on stage s
+
         self.y = {}
         for i in I:
-            for t in T:
+            for j in I:
                 for s in S:
-                    self.y[i, t, s] = solver.IntVar(0, 1, f"y_{i}_{t}_{s}")
+                    if i < j:
+                        self.y[i, j, s] = solver.IntVar(0, 1, f"y_{i}_{j}_{s}")
 
-        # z[i] and w[i]: auxiliary variables for early/late delivery penalties
-        self.z = {}
-        self.w = {}
+        self.q = {}
+
+        # q[i]: late delivery time of order i
         for i in I:
-            self.z[i] = solver.NumVar(0, solver.infinity(), f"z_{i}")
-            self.w[i] = solver.NumVar(0, solver.infinity(), f"w_{i}")
+            self.q[i] = solver.NumVar(0, solver.infinity(), f"q_{i}")
+
+        self.p = {}
+
+        # p[i]: early delivery time of order i
+        for i in I:
+            self.p[i] = solver.NumVar(0, solver.infinity(), f"p_{i}")
 
         # Constraints:
-        # (1) Production time constraint for each order. For order i at station s, the total time spent in all periods should be equal to the total time needed
+        # (1) Ensure the completion time of each order on the first stage is not earkier than its processing time at the first stage
         for i in I:
-            for s in S:
-                solver.Add(sum(self.x[i, t, s] for t in T) == d["R"][(i, s)])
+            solver.Add(self.c[i, 0] >= d["R"][(i, 0)])
 
-        # (2) Production time constraint for each station. For station s, the total time spent in all orders at period t should be less than the total time available
-        for s in S:
+        # (2) Ensure the completion time of each order on the other stages is not earlier than its processing time at the stage plus the completion time of the previous stage
+        for i in I:
+            for s in S[:-1]:
+                solver.Add(self.c[i, s + 1] >= (self.c[i, s] + d["R"][(i, s)]))
+
+        # (3) Ensure only one order is processed at a time on each stage
+
+        for i in I:
+            for j in I:
+                for s in S:
+                    if i < j:
+                        solver.Add(
+                            self.c[i, s] - self.c[j, s] + d["M_val"] * self.y[i, j, s]
+                            >= d["R"][(i, s)]
+                        )
+                        solver.Add(
+                            self.c[i, s] - self.c[j, s] + d["M_val"] * self.y[i, j, s]
+                            <= d["M_val"] - d["R"][(j, s)]
+                        )
+
+        # (4) Ensure early delivery time and late delivery time are calculated correctly
+
+        for i in I:
+            solver.Add(self.p[i] >= d["D"][i] - self.c[i, S[-1]])
+            solver.Add(self.q[i] >= self.c[i, S[-1]] - d["D"][i])
+
+        # Objective:
+        objective = solver.Objective()
+
+        for i in I:
+            objective.SetCoefficient(self.p[i], d["P_penalty"][i] * d["alpha"])
+            objective.SetCoefficient(self.q[i], d["Q_penalty"][i] * d["beta"])
+        objective.SetMinimization()
+
+    def solve_model(self):
+        status = self.solver.Solve()
+        if status == pywraplp.Solver.OPTIMAL:
+            sol = Solution(self.solver.Objective().Value())
+            I = self.sets["I"]
+            S = self.sets["S"]
+
+            for i in I:
+                sol.values.append(
+                    (
+                        f"p[{i}], earliness in minutes of order[{i}]",
+                        self.p[i].solution_value(),
+                    )
+                )
+                sol.values.append(
+                    (
+                        f"q[{i}], lateness in minutes of order[{i}]",
+                        self.q[i].solution_value(),
+                    )
+                )
+            for i in I:
+                for s in S:
+                    sol.values.append(
+                        (
+                            f"c[{i},{s}] completion time of order[{i}] at stage[{s}]",
+                            self.c[i, s].solution_value(),
+                        )
+                    )
+            return sol
+        else:
+            return None
+
+
+class NewProductionSolverV2(ProductionSolver):
+    def __init__(self, data):
+        super().__init__(data)
+
+    def build_model(self):
+        d = self.data
+        solver = self.solver
+        # Define index sets
+        I = range(d["n_orders"])
+        S = range(d["n_stations"])
+        T = range(d["n_periods"])
+        self.sets = {"I": I, "S": S, "T": T}
+
+        # Decision Variables:
+        self.x = {}
+        self.h_prev = {}
+        self.h_next = {}
+        self.y = {}
+        self.c = {}
+        self.p = {}
+        self.q = {}
+
+        for t in T:
+            for s in S:
+                for i in I:
+                    self.x[t, s, i] = solver.NumVar(
+                        0, solver.infinity(), f"x_{t}_{s}_{i}"
+                    )
+                    self.h_prev[t, s, i] = solver.NumVar(
+                        0, solver.infinity(), f"h_prev_{t}_{s}_{i}"
+                    )
+                    self.h_next[t, s, i] = solver.NumVar(
+                        0, solver.infinity(), f"h_next_{t}_{s}_{i}"
+                    )
+                    self.y[t, s, i] = solver.BoolVar(f"y_{t}_{s}_{i}")
+        for i in I:
             for t in T:
-                solver.Add(sum(self.x[i, t, s] for i in I) <= 60 * 8)
+                self.c[i, t] = solver.BoolVar(f"c_{i}_{t}")
+            self.p[i] = solver.NumVar(0, solver.infinity(), f"z_{i}")
+            self.q[i] = solver.NumVar(0, solver.infinity(), f"w_{i}")
 
-        # (3) Production time constraint for each order at each station. For order i at station s, the total time spent in all periods should be less than the maximum allowed time
+        # Constraints:
+        # (1) Inventory flow at stations (except last station)
+        for t in T:
+            for s in S[:-1]:
+                for i in I:
+                    solver.Add(
+                        self.h_next[t, s, i]
+                        == self.h_prev[t, s, i] + self.x[t, s, i] - self.x[t, s + 1, i]
+                    )
+
+        # (2) Inventory flow at the last station
+
+        for t in T:
+            for i in I:
+                delivery = d["R"][(i, S[-1])] * self.c[i, t]
+                solver.Add(
+                    self.h_next[t, S[-1], i]
+                    == self.h_prev[t, S[-1], i] + self.x[t, S[-1], i] - delivery
+                )
+
+        # (3) Each order must be delivered in exactly one period.
+
         for i in I:
-            for s in S:
-                for t in T:
-                    solver.Add(self.x[i, t, s] <= self.h[i, t, s])
-        
+            solver.Add(sum(self.c[i, t] for t in T) == 1)
+
         # (4) Linking production to binary indicator.
-        for i in I:
+
+        for t in T:
             for s in S:
-                for t in T:
-                    solver.Add(self.x[i, t, s] <= d["M_val"] * self.y[i, t, s])
-        
-        # (5) Constraint to the maximum allowed time, a order could be worked on a station s in period t if and only if the order has done the previous station in the previous period
-        
+                for i in I:
+                    solver.Add(self.x[t, s, i] <= d["M_val"] * self.y[t, s, i])
+
+        # (5) Time limit for each station
+        for t in T:
+            for s in S:
+                solver.Add(sum(self.x[t, s, i] for i in I) <= d["minute_per_period"])
+
+        # (6) Delivery earlyness and lateness calculation
+
+        for i in I:
+            delivery_time = (sum(t * self.c[i, t] for t in T)) * d["minute_per_period"]
+            solver.Add(self.p[i] >= d["D"][i] - delivery_time)
+            solver.Add(self.q[i] >= delivery_time - d["D"][i])
+
+        # (7) Initial inventory constraint
+        for s in S:
+            for i in I:
+                solver.Add(self.h_prev[0, s, i] == 0)
+
+        # (8) Inventory flow between periods
+        for t in T[:-1]:
+            for s in S:
+                for i in I:
+                    self.solver.Add(self.h_prev[t + 1, s, i] == self.h_next[t, s, i])
+
+        # (9) Delivery constraint, can't deliver before the order is completed
+        for t in T:
+            for s in S[:-1]:
+                if d["delta"][s] == 1:
+                    for i in I:
+                        self.solver.Add(self.x[t, s + 1, i] <= self.h_prev[t, s, i])
+
+        # Objective:
+
+        for i in I:
+            self.solver.Objective().SetCoefficient(
+                self.p[i], d["P_penalty"][i] * d["alpha"]
+            )
+            self.solver.Objective().SetCoefficient(
+                self.q[i], d["Q_penalty"][i] * d["beta"]
+            )
+        self.solver.Objective().SetMinimization()
+
+    def solve_model(self):
+
+        status = self.solver.Solve()
+        if status == pywraplp.Solver.OPTIMAL:
+            sol = Solution(self.solver.Objective().Value())
+            I = self.sets["I"]
+            S = self.sets["S"]
+            T = self.sets["T"]
+
+            for i in I:
+                sol.values.append(
+                    (
+                        f"p[{i}], earliness in minutes of order[{i}]",
+                        self.p[i].solution_value(),
+                    )
+                )
+                sol.values.append(
+                    (
+                        f"q[{i}], lateness in minutes of order[{i}]",
+                        self.q[i].solution_value(),
+                    )
+                )
+
+            for t in T:
+                for s in S:
+                    for i in I:
+                        if self.x[t, s, i].solution_value() > 1e-6:
+                            sol.values.append(
+                                (
+                                    f"x[{t},{s},{i}], spend minutes on order[{i}] at stage[{s}] at period[{t}]",
+                                    self.x[t, s, i].solution_value(),
+                                )
+                            )
+            return sol
+        else:
+            return None
