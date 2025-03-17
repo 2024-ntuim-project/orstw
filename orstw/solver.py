@@ -349,7 +349,9 @@ class NewProductionSolverV2(ProductionSolver):
             for i in I:
                 solver.Add(
                     self.h_next[t, S[-1], i]
-                    == self.h_prev[t, S[-1], i] + self.x[t, S[-1], i] - 1
+                    == self.h_prev[t, S[-1], i]
+                    + (self.x[t, S[-1], i] / d["R"][(i, S[-1])])
+                    - 1
                 )
 
         # (3) Each order must be delivered in exactly one period.
@@ -392,7 +394,8 @@ class NewProductionSolverV2(ProductionSolver):
             for s in S[:-1]:
                 for i in I:
                     self.solver.Add(
-                        self.x[t, s + 1, i] / d["R"][(i, s + 1)] <= self.h_prev[t, s, i]
+                        (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
+                        <= self.h_prev[t, s, i]
                     )
 
         # Objective:
