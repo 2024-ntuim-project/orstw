@@ -23,7 +23,7 @@ class TestCase:
     @staticmethod
     def _get_small_case():
         n_orders = 2
-        n_periods = 5
+        n_periods = 20
         n_stations = 3
         n_products = 2
         I = range(n_orders)
@@ -161,16 +161,15 @@ class NewTestcaseV1:
         # Technical constraints
         for i in I:
             if i % 4 == 0:
-                param["R"][(i, 1)] = 0.0
-                param["R"][(i, 3)] = 0.0
+                param["R"][(i, 1)] = 10
+                param["R"][(i, 3)] = 10
             elif i % 4 == 1:
-                param["R"][(i, 1)] = 0.0
-                param["R"][(i, 4)] = 0.0
+                param["R"][(i, 1)] = 10
+                param["R"][(i, 4)] = 10
             elif i % 4 == 2:
-                param["R"][(i, 2)] = 0.0
-                param["R"][(i, 3)] = 0.0
+                param["R"][(i, 2)] = 10
+                param["R"][(i, 3)] = 10
             elif i % 4 == 3:
-                param["R"][(i, 2)] = 0.0
-                param["R"][(i, 4)] = 0.0
-
+                param["R"][(i, 2)] = 10
+                param["R"][(i, 4)] = 10
         return param

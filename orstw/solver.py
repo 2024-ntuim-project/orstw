@@ -322,12 +322,8 @@ class NewProductionSolverV2(ProductionSolver):
                     self.x[t, s, i] = solver.NumVar(
                         0, solver.infinity(), f"x_{t}_{s}_{i}"
                     )
-                    self.h_prev[t, s, i] = solver.NumVar(
-                        0, solver.infinity(), f"h_prev_{t}_{s}_{i}"
-                    )
-                    self.h_next[t, s, i] = solver.NumVar(
-                        0, solver.infinity(), f"h_next_{t}_{s}_{i}"
-                    )
+                    self.h_prev[t, s, i] = solver.NumVar(0, 1, f"h_prev_{t}_{s}_{i}")
+                    self.h_next[t, s, i] = solver.NumVar(0, 1, f"h_next_{t}_{s}_{i}")
                     self.y[t, s, i] = solver.BoolVar(f"y_{t}_{s}_{i}")
         for i in I:
             for t in T:
@@ -342,17 +338,18 @@ class NewProductionSolverV2(ProductionSolver):
                 for i in I:
                     solver.Add(
                         self.h_next[t, s, i]
-                        == self.h_prev[t, s, i] + self.x[t, s, i] - self.x[t, s + 1, i]
+                        == self.h_prev[t, s, i]
+                        + (self.x[t, s, i] / d["R"][(i, s)])
+                        - (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
                     )
 
         # (2) Inventory flow at the last station
 
         for t in T:
             for i in I:
-                delivery = d["R"][(i, S[-1])] * self.c[i, t]
                 solver.Add(
                     self.h_next[t, S[-1], i]
-                    == self.h_prev[t, S[-1], i] + self.x[t, S[-1], i] - delivery
+                    == self.h_prev[t, S[-1], i] + self.x[t, S[-1], i] - 1
                 )
 
         # (3) Each order must be delivered in exactly one period.
@@ -393,9 +390,10 @@ class NewProductionSolverV2(ProductionSolver):
         # (9) Delivery constraint, can't deliver before the order is completed
         for t in T:
             for s in S[:-1]:
-                if d["delta"][s] == 1:
-                    for i in I:
-                        self.solver.Add(self.x[t, s + 1, i] <= self.h_prev[t, s, i])
+                for i in I:
+                    self.solver.Add(
+                        self.x[t, s + 1, i] / d["R"][(i, s + 1)] <= self.h_prev[t, s, i]
+                    )
 
         # Objective:
 
