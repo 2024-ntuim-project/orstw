@@ -137,7 +137,7 @@ class NewTestcaseV1:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: i * 720 for i in I
+                i: (i + 4) * 960 for i in I
             },  # Different due date in minutes for each order
             "R": {
                 (i, s): 100.0 for i in I for s in S
