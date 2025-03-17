@@ -127,7 +127,7 @@ class NewTestcaseV1:
     def _get_small_case():
         n_orders = 10
         n_stations = 7
-        n_periods = 30
+        n_periods = 10
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -159,17 +159,18 @@ class NewTestcaseV1:
         }
 
         # Technical constraints
+        small_value = 1e-6
         for i in I:
             if i % 4 == 0:
-                param["R"][(i, 1)] = 10
-                param["R"][(i, 3)] = 10
+                param["R"][(i, 1)] = small_value
+                param["R"][(i, 3)] = small_value
             elif i % 4 == 1:
-                param["R"][(i, 1)] = 10
-                param["R"][(i, 4)] = 10
+                param["R"][(i, 1)] = small_value
+                param["R"][(i, 4)] = small_value
             elif i % 4 == 2:
-                param["R"][(i, 2)] = 10
-                param["R"][(i, 3)] = 10
+                param["R"][(i, 2)] = small_value
+                param["R"][(i, 3)] = small_value
             elif i % 4 == 3:
-                param["R"][(i, 2)] = 10
-                param["R"][(i, 4)] = 10
+                param["R"][(i, 2)] = small_value
+                param["R"][(i, 4)] = small_value
         return param

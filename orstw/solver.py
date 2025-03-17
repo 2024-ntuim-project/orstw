@@ -322,8 +322,8 @@ class NewProductionSolverV2(ProductionSolver):
                     self.x[t, s, i] = solver.NumVar(
                         0, solver.infinity(), f"x_{t}_{s}_{i}"
                     )
-                    self.h_prev[t, s, i] = solver.NumVar(0, 1, f"h_prev_{t}_{s}_{i}")
-                    self.h_next[t, s, i] = solver.NumVar(0, 1, f"h_next_{t}_{s}_{i}")
+                    self.h_prev[t, s, i] = solver.NumVar(0, 5.0, f"h_prev_{t}_{s}_{i}")
+                    self.h_next[t, s, i] = solver.NumVar(0, 5.0, f"h_next_{t}_{s}_{i}")
                     self.y[t, s, i] = solver.BoolVar(f"y_{t}_{s}_{i}")
         for i in I:
             for t in T:
@@ -351,7 +351,7 @@ class NewProductionSolverV2(ProductionSolver):
                     self.h_next[t, S[-1], i]
                     == self.h_prev[t, S[-1], i]
                     + (self.x[t, S[-1], i] / d["R"][(i, S[-1])])
-                    - 1
+                    - 1.0 * self.c[i, t]
                 )
 
         # (3) Each order must be delivered in exactly one period.
@@ -393,10 +393,11 @@ class NewProductionSolverV2(ProductionSolver):
         for t in T:
             for s in S[:-1]:
                 for i in I:
-                    self.solver.Add(
-                        (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
-                        <= self.h_prev[t, s, i]
-                    )
+                    if d["delta"][s] == 1:
+                        self.solver.Add(
+                            (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
+                            <= self.h_prev[t, s, i]
+                        )
 
         # Objective:
 
@@ -435,11 +436,11 @@ class NewProductionSolverV2(ProductionSolver):
             for t in T:
                 for s in S:
                     for i in I:
-                        if self.x[t, s, i].solution_value() > 1e-6:
+                        if self.x[t, s, i].solution_value() > 1e-3:
                             sol.values.append(
                                 (
                                     f"x[{t},{s},{i}], spend minutes on order[{i}] at stage[{s}] at period[{t}]",
-                                    self.x[t, s, i].solution_value(),
+                                    round(self.x[t, s, i].solution_value(), 3),
                                 )
                             )
             return sol
