@@ -142,6 +142,10 @@ class NewTestcaseV1:
             "R": {
                 (i, s): 100.0 for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): 20 for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            ""
             "alpha": 1.0,  # Weight for early delivery penalty
             "beta": 1.0,  # Weight for late delivery penalty
             "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery

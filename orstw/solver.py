@@ -369,7 +369,10 @@ class NewProductionSolverV2(ProductionSolver):
         # (5) Time limit for each station
         for t in T:
             for s in S:
-                solver.Add(sum(self.x[t, s, i] for i in I) <= d["minute_per_period"])
+                solver.Add(
+                    sum(self.x[t, s, i] for i in I) + sum(self.y[t, s, i] * d["A"][s] for i in I)
+                    <= d["minute_per_period"]
+                )
 
         # (6) Delivery earlyness and lateness calculation
 
