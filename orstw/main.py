@@ -1,6 +1,7 @@
 # main.py
 from orstw.solver import NewProductionSolverV1, NewProductionSolverV2
 from orstw.testcase import NewTestcaseV1
+import random
 
 
 def solve_case(case_id):
@@ -13,6 +14,7 @@ def solve_case(case_id):
     print(f"- Stations: {data['n_stations']}")
 
     # Solve with exact solver
+    """
     print("\nExact Solver (MIP sorting problem):")
     print("-" * 40)
     solver_obj = NewProductionSolverV1(data)
@@ -22,7 +24,8 @@ def solve_case(case_id):
     if exact_solution:
         exact_solution.display()
     else:
-        print("The exact solver could not find an optimal solution.")
+        print("The exact solver could not find an optimal solution.")"
+    """
 
     print("\nExact Solver (MIP distributing problem):")
     print("-" * 40)
@@ -37,8 +40,9 @@ def solve_case(case_id):
 
 
 def main():
+    random.seed(42)
     # Solve all available test cases
-    for case_id in range(1):  # 0: small, 1: medium, 2: large
+    for case_id in range(2):  # 0: small, 1: medium, 2: large
         solve_case(case_id)
 
 

@@ -1,4 +1,5 @@
 from orstw.solution import Solution
+from orstw.solver import NewProductionSolverV2
 
 
 class HeuristicSolver:
@@ -135,3 +136,11 @@ class HeuristicSolver:
                 obj_val += d["beta"] * d["Q_penalty"][i] * (actual_t - due_t)
 
         return obj_val
+
+
+class NewHeuristicSolverV1(NewProductionSolverV2):
+    def __init__(self, data):
+        super().__init__(data)
+
+    def solve_model(self):
+        return self.solver

@@ -1,3 +1,6 @@
+import random
+
+
 # testcase.py
 class TestCase:
     @staticmethod
@@ -117,7 +120,7 @@ class NewTestcaseV1:
             # Small test case (original)
             return NewTestcaseV1._get_small_case()
         elif case_id == 1:
-            raise NotImplementedError("Medium case not implemented yet.")
+            return NewTestcaseV1._get_medium_case()
         elif case_id == 2:
             raise NotImplementedError("Large case not implemented yet.")
         else:
@@ -125,7 +128,7 @@ class NewTestcaseV1:
 
     @staticmethod
     def _get_small_case():
-        n_orders = 10
+        n_orders = 5
         n_stations = 7
         n_periods = 10
         minute_per_period = 480
@@ -137,15 +140,14 @@ class NewTestcaseV1:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: (i + 4) * 960 for i in I
+                i: random.randint(5, 10) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): 100.0 for i in I for s in S
+                (i, s): random.randint(60, 120) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
-                (i, s): 20 for i in I for s in S
+                (i, s): random.randint(10, 30) for i in I for s in S
             },  # Means the step up time in minutes for i-th order at s-th station
-            ""
             "alpha": 1.0,  # Weight for early delivery penalty
             "beta": 1.0,  # Weight for late delivery penalty
             "P_penalty": {i: 15.0 for i in I},  # Penalty for early delivery
@@ -159,6 +161,16 @@ class NewTestcaseV1:
                 1,
                 1,
             ],  # can directly transfer to next stage is delta[s] == 0
+            "machine_groups": [[0], [1, 2], [3, 4], [5], [6]],
+            "H": {
+                g: random.randint(5, 10) for g in range(5)
+            },  # Capacity of each machine group
+            "K": {
+                (i, g): random.randint(1, 3)
+                for i in I
+                for g in range(5)
+                # Means how much space would it take to store i-th order at g-th machine group
+            },
             "M_val": 20000000.0,  # Big M value for binary indicator
         }
 
@@ -177,4 +189,77 @@ class NewTestcaseV1:
             elif i % 4 == 3:
                 param["R"][(i, 2)] = small_value
                 param["R"][(i, 4)] = small_value
+        return param
+
+    @staticmethod
+    def _get_medium_case():
+        n_orders = 20
+        n_stations = 10
+        n_periods = 40
+        minute_per_period = 480
+        I = range(n_orders)
+        S = range(n_stations)
+        param = {
+            "n_orders": n_orders,
+            "n_stations": n_stations,
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: random.randint(10, 40) * 480 for i in I
+            },  # Different due date in minutes for each order
+            "R": {
+                (i, s): random.randint(60, 120) for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): random.randint(30, 60) for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            "alpha": random.uniform(0.5, 1.0),  # Weight for early delivery penalty
+            "beta": random.uniform(0.5, 1.0),  # Weight for late delivery penalty
+            "P_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for early delivery
+            "Q_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for late delivery
+            "delta": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+            ],  # can directly transfer to next stage is delta[s] == 0
+            "M_val": 20000000.0,  # Big M value for binary indicator
+        }
+
+        # Technical constraints
+        small_value = 1e-6
+        parallel_stations = [[]]
+
+        for idx, d in enumerate(param["delta"]):
+            parallel_stations[-1].append(idx)
+            if d == 1:
+                parallel_stations.append([])
+
+        if len(parallel_stations[-1]) == 0:
+            parallel_stations.pop()
+
+        for i in I:
+            for stations in parallel_stations:
+                activate_station = random.choices(population=stations)[0]
+                for s in stations:
+                    if s != activate_station:
+                        param["R"][(i, s)] = small_value
+        param["machine_groups"] = parallel_stations
+        param["H"] = {g: random.randint(20, 50) for g in range(len(parallel_stations))}
+        param["K"] = {
+            (i, g): random.randint(2, 5)
+            for i in I
+            for g in range(len(parallel_stations))
+            # Means how much space would it take to store i-th order at g-th machine group
+        }
         return param

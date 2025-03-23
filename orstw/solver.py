@@ -344,7 +344,6 @@ class NewProductionSolverV2(ProductionSolver):
                     )
 
         # (2) Inventory flow at the last station
-
         for t in T:
             for i in I:
                 solver.Add(
@@ -355,7 +354,6 @@ class NewProductionSolverV2(ProductionSolver):
                 )
 
         # (3) Each order must be delivered in exactly one period.
-
         for i in I:
             solver.Add(sum(self.c[i, t] for t in T) == 1)
 
@@ -370,7 +368,8 @@ class NewProductionSolverV2(ProductionSolver):
         for t in T:
             for s in S:
                 solver.Add(
-                    sum(self.x[t, s, i] for i in I) + sum(self.y[t, s, i] * d["A"][s] for i in I)
+                    sum(self.x[t, s, i] for i in I)
+                    + sum(self.y[t, s, i] * d["A"][(i, s)] for i in I)
                     <= d["minute_per_period"]
                 )
 
@@ -401,6 +400,19 @@ class NewProductionSolverV2(ProductionSolver):
                             (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
                             <= self.h_prev[t, s, i]
                         )
+
+        # (10) Storage limit
+
+        for t in T:
+            for g in range(len(d["machine_groups"])):
+                self.solver.Add(
+                    sum(
+                        self.h_prev[t, s, i] * d["K"][(i, g)]
+                        for s in d["machine_groups"][g]
+                        for i in I
+                    )
+                    <= d["H"][g]
+                )
 
         # Objective:
 
