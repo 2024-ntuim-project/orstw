@@ -1,6 +1,7 @@
 # main.py
 from orstw.solver import NewProductionSolverV1, NewProductionSolverV2
 from orstw.testcase import NewTestcaseV1
+from orstw.heuristic_solver import NewHeuristicSolverV1
 import random
 
 
@@ -44,6 +45,11 @@ def solve_case(case_id):
         print("The solution satisfies all constraints.")
     else:
         print("The solution violates some constraints.")
+
+    # Heuristic output
+    heuristic_solver_obj = NewHeuristicSolverV1(data)
+    heuristic_solver_obj.build_model()
+    heuristic_solver_obj.solve_model()
 
 
 def main():

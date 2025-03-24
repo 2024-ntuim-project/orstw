@@ -1,5 +1,6 @@
 from orstw.solution import Solution
 from orstw.solver import NewProductionSolverV2
+from orstw.models import Order, Stage, TimeSlot, HeuristicOrder, HeuristicOrderStage
 
 
 class HeuristicSolver:
@@ -141,6 +142,36 @@ class HeuristicSolver:
 class NewHeuristicSolverV1(NewProductionSolverV2):
     def __init__(self, data):
         super().__init__(data)
+        self.alpha = data["alpha"]
+        self.beta = data["beta"]
+        self.stages_cnt = data["n_stations"]
+        self.period_cnt = data["n_periods"]
+        self.orders_cnt = data["n_orders"]
+        self.stage_capacity = data["minute_per_period"]  # Capacity per day per stage
+        self.stages = self.add_stages(self.stages_cnt, self.period_cnt, self.stage_capacity)
+        self.orders = self.add_orders(self.orders_cnt, self.stages_cnt)
+
+        self.solution = []
+        self.total_early_panalty = 0
+        self.total_late_panalty = 0
+
+    def add_stages(self, stages_cnt, period_cnt, stage_capacity):
+        stages = []
+        for s in range(stages_cnt):
+            stages.append(Stage(stage_capacity, period_cnt))
+        return stages
+    
+    def add_orders(self, orders_cnt, stages_cnt):
+        orders = []
+        R = self.data["R"]
+        A = self.data["A"]
+        for i in range(orders_cnt):
+            Q = self.data["Q_penalty"][i]
+            P = self.data["P_penalty"][i]
+            D = self.data["D"][i]
+            adjusted_R = [R[i, s] + A[i, s] for s in range(stages_cnt)]
+            orders.append(Order(id=i, Q=Q, P=P, D=D, R=adjusted_R))
+        return orders
 
     def build_model(self):
         d = self.data
@@ -157,8 +188,148 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                     self.x[t, s, i] = 0
 
     def solve_model(self):
-        pass
+        self.orders = sorted(self.orders, key=lambda x: x.D)
+        for order in self.orders:
+            self.schedule_order_backward(order)
+        print(f"Total early delivery time: {self.total_early_panalty}")
+        print(f"Total late delivery time: {self.total_late_panalty}")
+        print(f"Sum: {self.total_early_panalty + self.total_late_panalty}")
 
+    def schedule_order_backward(self, order: Order):
+        order_stage_times = [None] * self.stages_cnt
+        next_stage_start_time = order.D
+        min_start_time_limit = 0
+
+        # First, try backward scheduling
+        for stage_id in reversed(range(self.stages_cnt)):
+            stage = self.stages[stage_id]
+            processing_time = order.R[stage_id]
+            # Keep looking further back to find a slot
+            if processing_time == 10e-6:
+                order_stage_times[stage_id] = (stage, None)
+            else:
+                available_slot = stage.find_available_slot_backward(
+                    processing_time=processing_time,
+                    latest_end_time=next_stage_start_time,
+                    earliest_start_time=min_start_time_limit,
+                )
+                if available_slot is None:
+                    # Backward scheduling failed, proceed to forward scheduling
+                    print(
+                        f"Backward scheduling failed for order {order.id} at stage {stage_id}."
+                    )
+                    self.schedule_order_forward(order)
+                    return  # Exit the backward scheduling function
+                else:
+                    print(
+                        f"Order {order.id} scheduled at stage {stage_id} (backward)."
+                    )
+                    # Schedule the job in the stage
+                    order_stage_times[stage_id] = (stage, available_slot)
+                next_stage_start_time = available_slot[0][0]
+
+        # If backward scheduling was successful, schedule the jobs
+        for stage_id, (stage, slots) in enumerate(order_stage_times):
+            if slots is not None:
+                print(slots)
+                stage.schedule_job(slots)
+                heuristic_slots = [TimeSlot(start_time=x[0], end_time=x[1]) for x in slots]
+            else:
+                heuristic_slots = None
+            order_stage_times[stage_id] = HeuristicOrderStage(
+                stage_id=stage_id,
+                process_periods = heuristic_slots
+            )
+
+        final_completion_time = order_stage_times[-1].process_periods[-1].end_time
+        early_panalty = (
+            int(max(0, order.D - final_completion_time) / self.stage_capacity) * order.Q
+        )
+        late_panalty = (
+            int(max(0, final_completion_time + self.stage_capacity - order.D) / self.stage_capacity) * order.P
+        )
+        self.total_early_panalty += early_panalty
+        self.total_late_panalty += late_panalty
+        # Add the order to the solution
+        self.solution.append(
+            HeuristicOrder(
+                order_id=order.id,
+                deadline=order.D,
+                stages=order_stage_times,
+                earlyPanalty=early_panalty * self.alpha,
+                latePanalty=late_panalty * self.beta,
+            )
+        )
+
+    def schedule_order_forward(self, order: Order):
+        print(f"Forward scheduling for order {order.id}.")
+        # Forward scheduling starting from the earliest possible time
+        order_stage_times = []
+        prev_stage_end_time = 0  # Start from the earliest time
+
+        for stage_id in range(self.stages_cnt):
+            stage = self.stages[stage_id]
+            processing_time = order.R[stage_id]
+            print(
+                f"Scheduling stage {stage_id} with processing time {processing_time}."
+            )
+            # Find the earliest slot starting after the previous stage's end time
+            if processing_time == 10e-6:
+                order_stage_times.append(
+                    HeuristicOrderStage(
+                        stage_id=stage_id,
+                        process_periods = None
+                    )
+                )
+            else:
+                available_slot = stage.find_available_slot_forward(
+                    processing_time=processing_time,
+                    earliest_start_time=prev_stage_end_time,
+                )
+                if available_slot is None:
+                    # Cannot schedule the order
+                    print(
+                        f"Cannot schedule order {order.id} at stage {stage_id} in forward scheduling"
+                    )
+                    return  # Exit the function
+                else:
+                    print(
+                        f"Order {order.id} scheduled at stage {stage_id} (forward)."
+                    )
+                    # Schedule the job in the stage
+                    stage.schedule_job(available_slot)
+                    # Record the start and end times
+                    heuristic_slots = [TimeSlot(start_time=x[0], end_time=x[1]) for x in available_slot]
+                    order_stage_times.append(
+                        HeuristicOrderStage(
+                            stage_id=stage_id,
+                            process_periods = heuristic_slots
+                        )
+                    )
+                    # Update the earliest start time for the next stage
+                    prev_stage_end_time = available_slot[-1][1]
+
+        # Calculate early or late delivery times
+        final_completion_time = order_stage_times[-1].process_periods[-1].end_time
+        early_panalty = (
+            int(max(0, order.D - final_completion_time) / self.stage_capacity) * order.Q
+        )
+        late_panalty = (
+            int(max(0, final_completion_time + self.stage_capacity - order.D) / self.stage_capacity) * order.P
+        )
+        self.total_early_panalty += early_panalty
+        self.total_late_panalty += late_panalty
+        # Add the order to the solution
+        self.solution.append(
+            HeuristicOrder(
+                order_id=order.id,
+                deadline=order.D,
+                stages=order_stage_times,
+                earlyPanalty=early_panalty * self.alpha,
+                latePanalty=late_panalty * self.beta,
+            )
+        )
+    
     def verify_solution(self, debug=False):
         try:
             self._verify_solution()
