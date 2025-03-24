@@ -435,29 +435,18 @@ class NewProductionSolverV2(ProductionSolver):
             T = self.sets["T"]
 
             for i in I:
-                sol.values.append(
-                    (
-                        f"p[{i}], earliness in minutes of order[{i}]",
-                        self.p[i].solution_value(),
-                    )
-                )
-                sol.values.append(
-                    (
-                        f"q[{i}], lateness in minutes of order[{i}]",
-                        self.q[i].solution_value(),
-                    )
-                )
-
+                sol.values[("p", i)] = self.p[i].solution_value()
+                sol.values[("q", i)] = self.q[i].solution_value()
             for t in T:
                 for s in S:
                     for i in I:
                         if self.x[t, s, i].solution_value() > 1e-3:
-                            sol.values.append(
-                                (
-                                    f"x[{t},{s},{i}], spend minutes on order[{i}] at stage[{s}] at period[{t}]",
-                                    round(self.x[t, s, i].solution_value(), 3),
-                                )
-                            )
+                            sol.values[("x", t, s, i)] = self.x[
+                                t, s, i
+                            ].solution_value()
             return sol
         else:
             return None
+
+    def verify_solution(self):
+        return self.solver.VerifySolution(1e-6, True)

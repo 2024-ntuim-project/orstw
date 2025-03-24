@@ -2,9 +2,9 @@
 class Solution:
     def __init__(self, objective_value):
         self.objective_value = objective_value
-        self.values = []  # list of tuples: (variable name, value)
+        self.values = {}  # dict to store variable values
 
     def display(self):
         print("Optimal objective value =", self.objective_value)
-        for var, val in self.values:
-            print(f"{var} = {val}")
+        for key, val in self.values.items():
+            print(f"{key} = {val}")

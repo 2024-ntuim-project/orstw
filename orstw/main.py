@@ -38,6 +38,13 @@ def solve_case(case_id):
     else:
         print("The exact solver could not find an optimal solution.")
 
+    satisfy_constraints = solver_obj.verify_solution()
+
+    if satisfy_constraints:
+        print("The solution satisfies all constraints.")
+    else:
+        print("The solution violates some constraints.")
+
 
 def main():
     random.seed(42)
