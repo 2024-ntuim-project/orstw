@@ -171,10 +171,16 @@ class Stage():
 class TimeSlot():
     start_time: int
     end_time: int
+    def __init__(self, start_time, end_time):
+        self.start_time = start_time
+        self.end_time = end_time
 
 class HeuristicOrderStage():
     stage_id: int
     process_periods: Optional[list[TimeSlot]]
+    def __init__(self, stage_id, process_periods):
+        self.stage_id = stage_id
+        self.process_periods = process_periods
 
 class HeuristicOrder():
     order_id: int
@@ -182,3 +188,10 @@ class HeuristicOrder():
     earlyPanalty: float
     latePanalty: float
     stages: list[HeuristicOrderStage]
+
+    def __init__(self, order_id, deadline, earlyPanalty, latePanalty, stages):
+        self.order_id = order_id
+        self.deadline = deadline
+        self.earlyPanalty = earlyPanalty
+        self.latePanalty = latePanalty
+        self.stages = stages

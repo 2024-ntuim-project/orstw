@@ -224,7 +224,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
             stage = self.stages[stage_id]
             processing_time = order.R[stage_id]
             # Keep looking further back to find a slot
-            if processing_time == 10e-6:
+            if abs(processing_time - 10e-6) < 0.01:
                 order_stage_times[stage_id] = (stage, None)
             else:
                 available_slot = stage.find_available_slot_backward(
@@ -250,7 +250,6 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         # If backward scheduling was successful, schedule the jobs
         for stage_id, (stage, slots) in enumerate(order_stage_times):
             if slots is not None:
-                print(slots)
                 stage.schedule_job(slots)
                 heuristic_slots = [TimeSlot(start_time=x[0], end_time=x[1]) for x in slots]
             else:
@@ -293,7 +292,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 f"Scheduling stage {stage_id} with processing time {processing_time}."
             )
             # Find the earliest slot starting after the previous stage's end time
-            if processing_time == 10e-6:
+            if abs(processing_time - 10e-6) < 0.01:
                 order_stage_times.append(
                     HeuristicOrderStage(
                         stage_id=stage_id,
