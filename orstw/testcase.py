@@ -165,12 +165,8 @@ class NewTestcaseV1:
             "H": {
                 g: random.randint(5, 10) for g in range(5)
             },  # Capacity of each machine group
-            "K": {
-                (i, g): random.randint(1, 3)
-                for i in I
-                for g in range(5)
-                # Means how much space would it take to store i-th order at g-th machine group
-            },
+            "K": {(i, s): random.randint(1, 3) for i in I for s in S},
+            # Means how much space would it take to store i-th order at s-th station
             "M_val": 20000000.0,  # Big M value for binary indicator
         }
 
@@ -180,15 +176,31 @@ class NewTestcaseV1:
             if i % 4 == 0:
                 param["R"][(i, 1)] = small_value
                 param["R"][(i, 3)] = small_value
+                param["A"][(i, 1)] = 0
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 1)] = 0
+                param["K"][(i, 3)] = 0
             elif i % 4 == 1:
                 param["R"][(i, 1)] = small_value
                 param["R"][(i, 4)] = small_value
+                param["A"][(i, 1)] = 0
+                param["A"][(i, 4)] = 0
+                param["K"][(i, 1)] = 0
+                param["K"][(i, 4)] = 0
             elif i % 4 == 2:
                 param["R"][(i, 2)] = small_value
                 param["R"][(i, 3)] = small_value
+                param["A"][(i, 2)] = 0
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 2)] = 0
+                param["K"][(i, 3)] = 0
             elif i % 4 == 3:
                 param["R"][(i, 2)] = small_value
                 param["R"][(i, 4)] = small_value
+                param["A"][(i, 2)] = 0
+                param["A"][(i, 4)] = 0
+                param["K"][(i, 2)] = 0
+                param["K"][(i, 4)] = 0
         return param
 
     @staticmethod
@@ -213,6 +225,9 @@ class NewTestcaseV1:
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
             },  # Means the step up time in minutes for i-th order at s-th station
+            "K": {
+                (i, s): random.randint(1, 3) for i in I for s in S
+            },  # Means how much space would it take to store i-th order at s-th station
             "alpha": random.uniform(0.5, 1.0),  # Weight for early delivery penalty
             "beta": random.uniform(0.5, 1.0),  # Weight for late delivery penalty
             "P_penalty": {
@@ -254,12 +269,8 @@ class NewTestcaseV1:
                 for s in stations:
                     if s != activate_station:
                         param["R"][(i, s)] = small_value
+                        param["A"][(i, s)] = 0
+                        param["K"][(i, s)] = 0
         param["machine_groups"] = parallel_stations
         param["H"] = {g: random.randint(20, 50) for g in range(len(parallel_stations))}
-        param["K"] = {
-            (i, g): random.randint(2, 5)
-            for i in I
-            for g in range(len(parallel_stations))
-            # Means how much space would it take to store i-th order at g-th machine group
-        }
         return param

@@ -150,14 +150,73 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         self.sets = {"I": I, "S": S, "T": T}
 
         self.x = {}
+        self.c = {}
 
         for t in T:
             for s in S:
                 for i in I:
                     self.x[t, s, i] = 0
 
+        for t in T:
+            for i in I:
+                self.c[i, t] = 0
+
+    def _calculate_inventory(self, t, s, i):
+        d = self.data
+        current_level = 0
+        if t == 0:
+            return current_level
+        else:
+            for _t in range(t):
+                current_level += self.x[_t, s, i] / d["R"][(i, s)]
+                if s < len(d["machine_groups"]) - 1:
+                    current_level -= self.x[_t, s + 1, i] / d["R"][(i, s + 1)]
+                else:
+                    current_level -= self.c[i, _t] * 1.0
+        return current_level
+
     def solve_model(self):
-        pass
+        d = self.data
+        I = self.sets["I"]
+        S = self.sets["S"]
+        T = self.sets["T"]
+
+        # Sort orders by deadline
+        orders = sorted([(i, d["D"][i]) for i in I], key=lambda x: x[1])
+
+        for i, deadline in orders:
+            if not self._schedule_order(i, deadline):
+                return None
+
+        return None
+
+    def _schedule_order(self, order_i, deadline):
+        d = self.data
+        T = self.sets["T"]
+        S = self.sets["S"]
+        P = range(d["n_products"])
+
+        # Try to schedule as late as possible but before deadline
+        for t in range(min(deadline // d["minute_per_period"], d["n_periods"]))[::-1]:
+            # Check if we can produce and deliver in this period
+            can_produce = True
+
+            # Calculate required production at each station
+            required_prod = {}
+            required_space = {}
+            for s in reversed(S):  # Start from last station
+                if d["R"][(order_i, s)] > 1e-6:
+                    required_prod[s] = d["R"][(order_i, s)]
+                    for g in range(len(d["machine_groups"])):
+                        required_space[g] = d["K"][(order_i, g)]
+                else:
+                    required_prod[s] = 0
+
+            # Calculate required space
+            
+
+            for g in range(len(d["machine_groups"])):
+
 
     def verify_solution(self, debug=False):
         try:
@@ -213,22 +272,18 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         # (2) Inventory flow at the last station
         for t in T:
             for i in I:
-                self.h_next[t, S[-1], i] = self.h_prev[t, S[-1], i] + (
-                    self.x[t, S[-1], i] / d["R"][(i, S[-1])]
+                self.h_next[t, S[-1], i] = (
+                    self.h_prev[t, S[-1], i]
+                    + (self.x[t, S[-1], i] / d["R"][(i, S[-1])])
+                    - 1.0 * self.c[i, t]
                 )
 
-        # (b) Orders will deliver to the customer as soon as they are completed
-        for t in T:
-            for i in I:
-                if self.h_prev[t, S[-1], i] - 1 <= 1e-6:
-                    self.c[i, t] = 1
-                    self.h_next[t, S[-1], i] = 0
         # (c) inventory level must between 0 and 1
         for t in T:
             for s in S:
                 for i in I:
-                    assert self.h_prev[t, s, i] >= 0
-                    assert self.h_prev[t, s, i] <= 1
+                    assert self.h_prev[t, s, i] >= 1e-6
+                    assert self.h_prev[t, s, i] - 1 <= 1e-6
 
         # (3) Each order must be delivered in exactly one period.
         for i in I:
@@ -248,7 +303,8 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 assert (
                     sum(self.x[t, s, i] for i in I)
                     + sum(self.y[t, s, i] * d["A"][(i, s)] for i in I)
-                    <= d["minute_per_period"]
+                    - d["minute_per_period"]
+                    <= 1e-6
                 )
 
         # (6) Delivery earlyness and lateness calculation
