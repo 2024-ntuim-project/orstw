@@ -407,7 +407,7 @@ class NewProductionSolverV2(ProductionSolver):
             for g in range(len(d["machine_groups"])):
                 self.solver.Add(
                     sum(
-                        self.h_prev[t, s, i] * d["K"][(i, g)]
+                        self.h_prev[t, s, i] * d["K"][(i, s)]
                         for s in d["machine_groups"][g]
                         for i in I
                     )
