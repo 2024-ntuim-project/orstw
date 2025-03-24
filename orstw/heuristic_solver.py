@@ -213,6 +213,13 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         print(f"Total early delivery time: {self.total_early_panalty}")
         print(f"Total late delivery time: {self.total_late_panalty}")
         print(f"Sum: {self.total_early_panalty + self.total_late_panalty}")
+        for scheduled_order in self.solution:
+            print(f"Order id: {scheduled_order.order_id}, due time = {scheduled_order.deadline}")
+            for stage in scheduled_order.stages:
+                print(f"Stage id: {stage.stage_id}")
+                if stage.process_periods is not None:
+                    for period in stage.process_periods:
+                        print(period.start_time, period.end_time)
 
     def schedule_order_backward(self, order: Order):
         order_stage_times = [None] * self.stages_cnt
@@ -234,15 +241,11 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 )
                 if available_slot is None:
                     # Backward scheduling failed, proceed to forward scheduling
-                    print(
-                        f"Backward scheduling failed for order {order.id} at stage {stage_id}."
-                    )
+                    # print(f"Backward scheduling failed for order {order.id} at stage {stage_id}.")
                     self.schedule_order_forward(order)
                     return  # Exit the backward scheduling function
                 else:
-                    print(
-                        f"Order {order.id} scheduled at stage {stage_id} (backward)."
-                    )
+                    # print(f"Order {order.id} scheduled at stage {stage_id} (backward).")
                     # Schedule the job in the stage
                     order_stage_times[stage_id] = (stage, available_slot)
                 next_stage_start_time = available_slot[0][0]
@@ -280,7 +283,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         )
 
     def schedule_order_forward(self, order: Order):
-        print(f"Forward scheduling for order {order.id}.")
+        # print(f"Forward scheduling for order {order.id}.")
         # Forward scheduling starting from the earliest possible time
         order_stage_times = []
         prev_stage_end_time = 0  # Start from the earliest time
@@ -288,9 +291,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for stage_id in range(self.stages_cnt):
             stage = self.stages[stage_id]
             processing_time = order.R[stage_id]
-            print(
-                f"Scheduling stage {stage_id} with processing time {processing_time}."
-            )
+            # print(f"Scheduling stage {stage_id} with processing time {processing_time}.")
             # Find the earliest slot starting after the previous stage's end time
             if abs(processing_time - 10e-6) < 0.01:
                 order_stage_times.append(
@@ -306,14 +307,10 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 )
                 if available_slot is None:
                     # Cannot schedule the order
-                    print(
-                        f"Cannot schedule order {order.id} at stage {stage_id} in forward scheduling"
-                    )
+                    print(f"Cannot schedule order {order.id} at stage {stage_id} in forward scheduling")
                     return  # Exit the function
                 else:
-                    print(
-                        f"Order {order.id} scheduled at stage {stage_id} (forward)."
-                    )
+                    # print(f"Order {order.id} scheduled at stage {stage_id} (forward).")
                     # Schedule the job in the stage
                     stage.schedule_job(available_slot)
                     # Record the start and end times

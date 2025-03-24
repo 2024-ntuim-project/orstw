@@ -23,9 +23,7 @@ class Stage():
     def find_available_slot_backward(
         self, processing_time, latest_end_time, earliest_start_time=0
     ):
-        print(
-            f"Attempting to schedule backward from {latest_end_time} to {earliest_start_time} with processing time {processing_time}."
-        )
+        # print(f"Attempting to schedule backward from {latest_end_time} to {earliest_start_time} with processing time {processing_time}.")
         current_end_time = latest_end_time
         while current_end_time >= earliest_start_time:
             total_available_time = 0
@@ -75,9 +73,7 @@ class Stage():
     def find_available_slot_forward(
         self, processing_time, earliest_start_time, latest_end_time=None
     ):
-        print(
-            f"Attempting to schedule forward from {earliest_start_time} with processing time {processing_time}."
-        )
+        # print(f"Attempting to schedule forward from {earliest_start_time} with processing time {processing_time}.")
         temp_start_time = earliest_start_time
         while temp_start_time < (latest_end_time if latest_end_time else float("inf")):
             total_available_time = 0
