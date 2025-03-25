@@ -1,8 +1,12 @@
 # main.py
 from orstw.solver import NewProductionSolverV1, NewProductionSolverV2
-from orstw.testcase import NewTestcaseV1
+from orstw.testcase import NewTestcaseV1, NewTestcaseV2
 from orstw.heuristic_solver import NewHeuristicSolverV1
 import random
+import pandas as pd
+import time
+from tqdm import tqdm
+import os
 
 
 def solve_case(case_id):
@@ -59,12 +63,47 @@ def solve_case(case_id):
         print("The heuristic solution violates some constraints.")
 
 
+def solve_case_v2(case_id: int) -> float:
+    data = NewTestcaseV2.get_sample_data(case_id)
+    mip_solver_obj = NewProductionSolverV2(data)
+    mip_solver_obj.build_model()
+    mip_exact_solution = mip_solver_obj.solve_model()
+    assert mip_solver_obj.verify_solution()
+    return mip_exact_solution.objective_value
+
+
+def main_v2():
+    random.seed(42)
+    mip_result_df = pd.DataFrame(
+        columns=["case_id", "seq_id", "mip_obj_val", "mip_time"]
+    )
+
+    each_case_repeat = 100
+
+    # Solve all available test cases
+    for case_id in range(1):
+        for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
+            start_time = time.time()
+            mip_obj_val = solve_case_v2(case_id)
+            end_time = time.time()
+            mip_result_df.loc[len(mip_result_df)] = {
+                "case_id": case_id,
+                "seq_id": seq_id,
+                "mip_obj_val": mip_obj_val,
+                "mip_time": end_time - start_time,
+            }
+
+    mip_result_df.to_csv(
+        os.path.join(os.path.dirname(__file__), "mip_result.csv"), index=False
+    )
+
+
 def main():
     random.seed(42)
     # Solve all available test cases
-    for case_id in range(2):  # 0: small, 1: medium, 2: large
+    for case_id in range(3):  # 0: small, 1: medium, 2: large
         solve_case(case_id)
 
 
 if __name__ == "__main__":
-    main()
+    main_v2()

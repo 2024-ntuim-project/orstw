@@ -1,6 +1,6 @@
 # solution.py
 class Solution:
-    def __init__(self, objective_value):
+    def __init__(self, objective_value: float):
         self.objective_value = objective_value
         self.values = {}  # dict to store variable values
 

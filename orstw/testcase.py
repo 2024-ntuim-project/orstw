@@ -274,3 +274,109 @@ class NewTestcaseV1:
         param["machine_groups"] = parallel_stations
         param["H"] = {g: random.randint(20, 50) for g in range(len(parallel_stations))}
         return param
+
+
+class NewTestcaseV2:
+    """2025-03-25 comments from lck:
+    our testcases sould contain the following 9 variations, testing the 4 different constraints: 1. stations count, 2. processing time constraint 3. setup time constraint 4. space constraint
+    - 1. baseline
+    - 2. decrease station count
+    - 3. increase station count
+    - 4. decrease processing time
+    - 5. increase processing time
+    - 6. decrease setup time
+    - 7. increase setup time
+    - 8. decrease space
+    - 9. increase space
+    For each variation, we will run 100 testcases, with the randomized parameters.
+    """
+
+    @staticmethod
+    def get_sample_data(case_id=0):
+        """Get sample data for different test cases.
+
+        Args:
+            case_id (int): Test case identifier
+                0: Baseline (default)
+                1: Decrease station count
+                2: Increase station count
+                3: Decrease processing time
+                4: Increase processing time
+                5: Decrease setup time
+                6: Increase setup time
+                7: Decrease space
+                8: Increase space
+        """
+        if case_id == 0:
+            return NewTestcaseV2._get_baseline_case()
+        elif case_id == 1:
+            return NewTestcaseV2._get_decrease_station_count()
+        elif case_id == 2:
+            return NewTestcaseV2._get_increase_station_count()
+        elif case_id == 3:
+            return NewTestcaseV2._get_decrease_processing_time()
+        elif case_id == 4:
+            return NewTestcaseV2._get_increase_processing_time()
+        elif case_id == 5:
+            return NewTestcaseV2._get_decrease_setup_time()
+        elif case_id == 6:
+            return NewTestcaseV2._get_increase_setup_time()
+        elif case_id == 7:
+            return NewTestcaseV2._get_decrease_space()
+        elif case_id == 8:
+            return NewTestcaseV2._get_increase_space()
+        else:
+            raise ValueError(f"Unknown case_id: {case_id}")
+
+    @staticmethod
+    def _get_baseline_case():
+        n_orders = 30
+        n_stations = 3
+        n_periods = 15
+        minute_per_period = 480
+        I = range(n_orders)
+        S = range(n_stations)
+        param = {
+            "n_orders": n_orders,
+            "n_stations": n_stations,
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: random.randint(5, 15) * 480 for i in I
+            },  # Different due date in minutes for each order
+            "R": {
+                (i, s): random.randint(60, 120) for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): random.randint(10, 30) for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            "alpha": 1.0,  # Weight for early delivery penalty
+            "beta": 1.0,  # Weight for late delivery penalty
+            "P_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for early delivery
+            "Q_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for late delivery
+            "delta": [0, 1, 1],  # can directly transfer to next stage is delta[s] == 0
+            "machine_groups": [[0, 1], [2]],
+            "H": {
+                g: random.randint(10, 15) for g in range(5)
+            },  # Capacity of each machine group
+            "K": {(i, s): random.randint(2, 5) for i in I for s in S},
+            # Means how much space would it take to store i-th order at s-th station
+            "M_val": 20000000.0,  # Big M value for binary indicator
+        }
+
+        # Technical constraints
+        small_value = 1e-6
+        for i in I:
+            if i % 2 == 0:
+                param["R"][(i, 0)] = small_value
+                param["A"][(i, 0)] = 0
+                param["K"][(i, 0)] = 0
+            elif i % 2 == 1:
+                param["R"][(i, 1)] = small_value
+                param["A"][(i, 1)] = 0
+                param["K"][(i, 1)] = 0
+        return param
