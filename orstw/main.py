@@ -51,6 +51,13 @@ def solve_case(case_id):
     heuristic_solver_obj.build_model()
     heuristic_solver_obj.solve_model()
 
+    satisfy_constraints = heuristic_solver_obj.verify_solution(debug=True)
+
+    if satisfy_constraints:
+        print("The heuristic solution satisfies all constraints.")
+    else:
+        print("The heuristic solution violates some constraints.")
+
 
 def main():
     random.seed(42)

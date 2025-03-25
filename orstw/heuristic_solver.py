@@ -2,6 +2,8 @@ from orstw.solution import Solution
 from orstw.solver import NewProductionSolverV2
 from orstw.models import Order, Stage, TimeSlot, HeuristicOrder, HeuristicOrderStage
 
+import math
+
 
 class HeuristicSolver:
     def __init__(self, data):
@@ -148,7 +150,9 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         self.period_cnt = data["n_periods"]
         self.orders_cnt = data["n_orders"]
         self.stage_capacity = data["minute_per_period"]  # Capacity per day per stage
-        self.stages = self.add_stages(self.stages_cnt, self.period_cnt, self.stage_capacity)
+        self.stages = self.add_stages(
+            self.stages_cnt, self.period_cnt, self.stage_capacity
+        )
         self.orders = self.add_orders(self.orders_cnt, self.stages_cnt)
 
         self.solution = []
@@ -160,7 +164,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for s in range(stages_cnt):
             stages.append(Stage(stage_capacity, period_cnt))
         return stages
-    
+
     def add_orders(self, orders_cnt, stages_cnt):
         orders = []
         R = self.data["R"]
@@ -190,39 +194,37 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
 
         for t in T:
             for i in I:
-                self.c[i, t] = 0
-
-    def _calculate_inventory(self, t, s, i):
-        d = self.data
-        current_level = 0
-        if t == 0:
-            return current_level
-        else:
-            for _t in range(t):
-                current_level += self.x[_t, s, i] / d["R"][(i, s)]
-                if s < len(d["machine_groups"]) - 1:
-                    current_level -= self.x[_t, s + 1, i] / d["R"][(i, s + 1)]
-                else:
-                    current_level -= self.c[i, _t] * 1.0
-        return current_level
+                self.c[(i, t)] = 0
 
     def solve_model(self):
         self.orders = sorted(self.orders, key=lambda x: x.D)
         for order in self.orders:
             self.schedule_order_backward(order)
-        print(f"Total early delivery time: {self.total_early_panalty}")
-        print(f"Total late delivery time: {self.total_late_panalty}")
-        print(f"Sum: {self.total_early_panalty + self.total_late_panalty}")
+        # print(f"Total early delivery time: {self.total_early_panalty}")
+        # print(f"Total late delivery time: {self.total_late_panalty}")
+        # print(f"Sum: {self.total_early_panalty + self.total_late_panalty}")
         for scheduled_order in self.solution:
-            print(f"Order id: {scheduled_order.order_id}, due time = {scheduled_order.deadline}")
+            # print(
+            #    f"Order id: {scheduled_order.order_id}, due time = {scheduled_order.deadline}"
+            # )
             for stage in scheduled_order.stages:
-                print(f"Stage id: {stage.stage_id}")
+                # print(f"Stage id: {stage.stage_id}")
                 if stage.process_periods is not None:
                     for period in stage.process_periods:
-                        print(period.start_time, period.end_time)
+                        # print(period.start_time, period.end_time)
+                        mip_period = int(
+                            period.start_time / self.data["minute_per_period"]
+                        )
+                        self.x[mip_period, stage.stage_id, scheduled_order.order_id] = (
+                            period.end_time - period.start_time
+                        )
+        print("x:")
+        print(self.x)
+        print("c:")
+        print(self.c)
 
     def schedule_order_backward(self, order: Order):
-        order_stage_times = [None] * self.stages_cnt
+        order_stage_times = [None for _ in range(self.stages_cnt)]
         next_stage_start_time = order.D
         min_start_time_limit = 0
 
@@ -254,20 +256,28 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for stage_id, (stage, slots) in enumerate(order_stage_times):
             if slots is not None:
                 stage.schedule_job(slots)
-                heuristic_slots = [TimeSlot(start_time=x[0], end_time=x[1]) for x in slots]
+                heuristic_slots = [
+                    TimeSlot(start_time=x[0], end_time=x[1]) for x in slots
+                ]
             else:
                 heuristic_slots = None
             order_stage_times[stage_id] = HeuristicOrderStage(
-                stage_id=stage_id,
-                process_periods = heuristic_slots
+                stage_id=stage_id, process_periods=heuristic_slots
             )
 
         final_completion_time = order_stage_times[-1].process_periods[-1].end_time
+        self.c[
+            (order.id, int(final_completion_time / self.data["minute_per_period"]))
+        ] = 1
         early_panalty = (
             int(max(0, order.D - final_completion_time) / self.stage_capacity) * order.Q
         )
         late_panalty = (
-            int(max(0, final_completion_time + self.stage_capacity - order.D) / self.stage_capacity) * order.P
+            int(
+                max(0, final_completion_time + self.stage_capacity - order.D)
+                / self.stage_capacity
+            )
+            * order.P
         )
         self.total_early_panalty += early_panalty
         self.total_late_panalty += late_panalty
@@ -295,10 +305,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
             # Find the earliest slot starting after the previous stage's end time
             if abs(processing_time - 10e-6) < 0.01:
                 order_stage_times.append(
-                    HeuristicOrderStage(
-                        stage_id=stage_id,
-                        process_periods = None
-                    )
+                    HeuristicOrderStage(stage_id=stage_id, process_periods=None)
                 )
             else:
                 available_slot = stage.find_available_slot_forward(
@@ -307,18 +314,21 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 )
                 if available_slot is None:
                     # Cannot schedule the order
-                    print(f"Cannot schedule order {order.id} at stage {stage_id} in forward scheduling")
+                    print(
+                        f"Cannot schedule order {order.id} at stage {stage_id} in forward scheduling"
+                    )
                     return  # Exit the function
                 else:
                     # print(f"Order {order.id} scheduled at stage {stage_id} (forward).")
                     # Schedule the job in the stage
                     stage.schedule_job(available_slot)
                     # Record the start and end times
-                    heuristic_slots = [TimeSlot(start_time=x[0], end_time=x[1]) for x in available_slot]
+                    heuristic_slots = [
+                        TimeSlot(start_time=x[0], end_time=x[1]) for x in available_slot
+                    ]
                     order_stage_times.append(
                         HeuristicOrderStage(
-                            stage_id=stage_id,
-                            process_periods = heuristic_slots
+                            stage_id=stage_id, process_periods=heuristic_slots
                         )
                     )
                     # Update the earliest start time for the next stage
@@ -326,11 +336,18 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
 
         # Calculate early or late delivery times
         final_completion_time = order_stage_times[-1].process_periods[-1].end_time
+        self.c[
+            (order.id, int(final_completion_time / self.data["minute_per_period"]))
+        ] = 1
         early_panalty = (
             int(max(0, order.D - final_completion_time) / self.stage_capacity) * order.Q
         )
         late_panalty = (
-            int(max(0, final_completion_time + self.stage_capacity - order.D) / self.stage_capacity) * order.P
+            int(
+                max(0, final_completion_time + self.stage_capacity - order.D)
+                / self.stage_capacity
+            )
+            * order.P
         )
         self.total_early_panalty += early_panalty
         self.total_late_panalty += late_panalty
@@ -344,7 +361,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                 latePanalty=late_panalty * self.beta,
             )
         )
-    
+
     def verify_solution(self, debug=False):
         try:
             self._verify_solution()
@@ -364,7 +381,6 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         self.h_prev = {}
         self.h_next = {}
         self.y = {}
-        self.c = {}
         self.p = {}
         self.q = {}
 
@@ -375,8 +391,6 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                     self.h_next[t, s, i] = 0
                     self.y[t, s, i] = 0
         for i in I:
-            for t in T:
-                self.c[i, t] = 0
             self.p[i] = 0
             self.q[i] = 0
 
@@ -385,11 +399,14 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for s in S:
             for i in I:
                 self.h_prev[0, s, i] = 0
+                self.h_next[0, s, i] = 0
 
         # (1) Inventory flow at stations (except last station)
         for t in T:
             for s in S[:-1]:
                 for i in I:
+                    if t != 0:
+                        self.h_prev[t, s, i] = self.h_next[t - 1, s, i]
                     self.h_next[t, s, i] = (
                         self.h_prev[t, s, i]
                         + (self.x[t, s, i] / d["R"][(i, s)])
@@ -399,22 +416,25 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         # (2) Inventory flow at the last station
         for t in T:
             for i in I:
+                if t != 0:
+                    self.h_prev[t, s, i] = self.h_next[t - 1, s, i]
                 self.h_next[t, S[-1], i] = (
                     self.h_prev[t, S[-1], i]
                     + (self.x[t, S[-1], i] / d["R"][(i, S[-1])])
-                    - 1.0 * self.c[i, t]
+                    - 1.0 * self.c[(i, t)]
                 )
 
         # (c) inventory level must between 0 and 1
         for t in T:
             for s in S:
                 for i in I:
-                    assert self.h_prev[t, s, i] >= 1e-6
+                    assert self.h_prev[t, s, i] >= 1e-6 or self.h_prev[t, s, i] == 0
+                    print((t, s, i), self.h_prev[t, s, i])
                     assert self.h_prev[t, s, i] - 1 <= 1e-6
 
         # (3) Each order must be delivered in exactly one period.
         for i in I:
-            assert sum(self.c[i, t] for t in T) == 1
+            assert sum(self.c[(i, t)] for t in T) == 1
 
         # (4) Linking production to binary indicator.
 
@@ -437,7 +457,9 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         # (6) Delivery earlyness and lateness calculation
 
         for i in I:
-            delivery_time = (sum(t * self.c[i, t] for t in T)) * d["minute_per_period"]
+            delivery_time = (sum(t * self.c[(i, t)] for t in T)) * d[
+                "minute_per_period"
+            ]
             if delivery_time >= d["D"][i]:
                 self.p[i] = abs(delivery_time - d["D"][i])
                 self.q[i] = 0
@@ -449,7 +471,9 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for t in T[:-1]:
             for s in S:
                 for i in I:
-                    assert (self.h_prev[t + 1, s, i] - self.h_next[t, s, i]) <= 1e-6
+                    assert (
+                        abs(self.h_prev[t + 1, s, i] - self.h_next[t, s, i])
+                    ) <= 1e-6
 
         # (9) Delivery constraint, can't deliver before the order is completed
         for t in T:
