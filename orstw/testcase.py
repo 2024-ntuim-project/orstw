@@ -322,9 +322,9 @@ class NewTestcaseV2:
         elif case_id == 6:
             return NewTestcaseV2._get_increase_setup_time()
         elif case_id == 7:
-            return NewTestcaseV2._get_decrease_space()
+            return NewTestcaseV2._get_decrease_space_usage()
         elif case_id == 8:
-            return NewTestcaseV2._get_increase_space()
+            return NewTestcaseV2._get_increase_space_usage()
         else:
             raise ValueError(f"Unknown case_id: {case_id}")
 
@@ -379,4 +379,50 @@ class NewTestcaseV2:
                 param["R"][(i, 1)] = small_value
                 param["A"][(i, 1)] = 0
                 param["K"][(i, 1)] = 0
+        return param
+
+    @staticmethod
+    def _get_decrease_processing_time():
+        small_value = 1e-6
+        param = NewTestcaseV2._get_baseline_case()
+        for key in param["R"]:
+            param["R"][key] = max(param["R"][key] // 2, small_value)
+        return param
+
+    @staticmethod
+    def _get_increase_processing_time():
+        param = NewTestcaseV2._get_baseline_case()
+        param["n_periods"] = int(param["n_periods"] * 3)
+        for key in param["R"]:
+            param["R"][key] = param["R"][key] * 2
+        return param
+
+    @staticmethod
+    def _get_decrease_setup_time():
+        param = NewTestcaseV2._get_baseline_case()
+        for key in param["A"]:
+            param["A"][key] = 0
+        return param
+
+    @staticmethod
+    def _get_increase_setup_time():
+        param = NewTestcaseV2._get_baseline_case()
+        param["n_periods"] = int(param["n_periods"] * 3)
+        for key in param["A"]:
+            param["A"][key] = param["A"][key] * 5
+        return param
+
+    @staticmethod
+    def _get_decrease_space_usage():
+        param = NewTestcaseV2._get_baseline_case()
+        for key in param["H"]:
+            param["K"][key] = 0
+        return param
+
+    @staticmethod
+    def _get_increase_space_usage():
+        param = NewTestcaseV2._get_baseline_case()
+        param["n_periods"] = int(param["n_periods"] * 3)
+        for key in param["H"]:
+            param["K"][key] = param["K"][key] * 5
         return param
