@@ -332,7 +332,7 @@ class NewTestcaseV2:
     def _get_baseline_case():
         n_orders = 30
         n_stations = 3
-        n_periods = 15
+        n_periods = 50
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -342,13 +342,13 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 15) * 480 for i in I
+                i: random.randint(5, 20) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(60, 120) for i in I for s in S
+                (i, s): random.randint(60, 180) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
-                (i, s): random.randint(10, 30) for i in I for s in S
+                (i, s): random.randint(30, 60) for i in I for s in S
             },  # Means the step up time in minutes for i-th order at s-th station
             "alpha": 1.0,  # Weight for early delivery penalty
             "beta": 1.0,  # Weight for late delivery penalty
@@ -361,7 +361,59 @@ class NewTestcaseV2:
             "delta": [0, 1, 1],  # can directly transfer to next stage is delta[s] == 0
             "machine_groups": [[0, 1], [2]],
             "H": {
-                g: random.randint(10, 15) for g in range(5)
+                g: random.randint(15, 20) for g in range(2)
+            },  # Capacity of each machine group
+            "K": {(i, s): random.randint(2, 5) for i in I for s in S},
+            # Means how much space would it take to store i-th order at s-th station
+            "M_val": 20000000.0,  # Big M value for binary indicator
+        }
+
+        # Technical constraints
+        small_value = 1e-6
+        for i in I:
+            if i % 2 == 0:
+                param["R"][(i, 0)] = small_value
+                param["A"][(i, 0)] = 0
+                param["K"][(i, 0)] = 0
+            elif i % 2 == 1:
+                param["R"][(i, 1)] = small_value
+                param["A"][(i, 1)] = 0
+                param["K"][(i, 1)] = 0
+        return param
+
+    def _get_decrease_station_count():
+        n_orders = 30
+        n_stations = 2
+        n_periods = 50
+        minute_per_period = 480
+        I = range(n_orders)
+        S = range(n_stations)
+        param = {
+            "n_orders": n_orders,
+            "n_stations": n_stations,
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: random.randint(5, 20) * 480 for i in I
+            },  # Different due date in minutes for each order
+            "R": {
+                (i, s): random.randint(60, 180) for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): random.randint(30, 60) for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            "alpha": 1.0,  # Weight for early delivery penalty
+            "beta": 1.0,  # Weight for late delivery penalty
+            "P_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for early delivery
+            "Q_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for late delivery
+            "delta": [0, 1],  # can directly transfer to next stage is delta[s] == 0
+            "machine_groups": [[0, 1]],
+            "H": {
+                g: random.randint(15, 20) for g in range(1)
             },  # Capacity of each machine group
             "K": {(i, s): random.randint(2, 5) for i in I for s in S},
             # Means how much space would it take to store i-th order at s-th station
@@ -382,6 +434,85 @@ class NewTestcaseV2:
         return param
 
     @staticmethod
+    def _get_increase_station_count():
+        n_orders = 30
+        n_stations = 5
+        n_periods = 50
+        minute_per_period = 480
+        I = range(n_orders)
+        S = range(n_stations)
+        param = {
+            "n_orders": n_orders,
+            "n_stations": n_stations,
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: random.randint(5, 20) * 480 for i in I
+            },  # Different due date in minutes for each orderß
+            "R": {
+                (i, s): random.randint(60, 180) for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): random.randint(30, 60) for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            "alpha": 1.0,  # Weight for early delivery penalty
+            "beta": 1.0,  # Weight for late delivery penalty
+            "P_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for early delivery
+            "Q_penalty": {
+                i: random.randint(10, 20) for i in I
+            },  # Penalty for late delivery
+            "delta": [
+                0,
+                1,
+                0,
+                1,
+                1,
+            ],  # can directly transfer to next stage is delta[s] == 0
+            "machine_groups": [[0, 1], [2, 3], [4]],
+            "H": {
+                g: random.randint(15, 20) for g in range(3)
+            },  # Capacity of each machine group
+            "K": {(i, s): random.randint(2, 5) for i in I for s in S},
+            # Means how much space would it take to store i-th order at s-th station
+            "M_val": 20000000.0,  # Big M value for binary indicator
+        }
+
+        # Technical constraints
+        small_value = 1e-6
+        for i in I:
+            if i % 4 == 0:
+                param["R"][(i, 0)] = small_value
+                param["A"][(i, 0)] = 0
+                param["K"][(i, 0)] = 0
+                param["R"][(i, 2)] = small_value
+                param["A"][(i, 2)] = 0
+                param["K"][(i, 2)] = 0
+            elif i % 4 == 1:
+                param["R"][(i, 0)] = small_value
+                param["A"][(i, 0)] = 0
+                param["K"][(i, 0)] = 0
+                param["R"][(i, 3)] = small_value
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 3)] = 0
+            elif i % 4 == 2:
+                param["R"][(i, 1)] = small_value
+                param["A"][(i, 1)] = 0
+                param["K"][(i, 1)] = 0
+                param["R"][(i, 2)] = small_value
+                param["A"][(i, 2)] = 0
+                param["K"][(i, 2)] = 0
+            elif i % 4 == 3:
+                param["R"][(i, 1)] = small_value
+                param["A"][(i, 1)] = 0
+                param["K"][(i, 1)] = 0
+                param["R"][(i, 3)] = small_value
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 3)] = 0
+        return param
+
+    @staticmethod
     def _get_decrease_processing_time():
         small_value = 1e-6
         param = NewTestcaseV2._get_baseline_case()
@@ -392,9 +523,8 @@ class NewTestcaseV2:
     @staticmethod
     def _get_increase_processing_time():
         param = NewTestcaseV2._get_baseline_case()
-        param["n_periods"] = int(param["n_periods"] * 3)
         for key in param["R"]:
-            param["R"][key] = param["R"][key] * 2
+            param["R"][key] = int( param["R"][key] * 1.5)
         return param
 
     @staticmethod
@@ -407,22 +537,20 @@ class NewTestcaseV2:
     @staticmethod
     def _get_increase_setup_time():
         param = NewTestcaseV2._get_baseline_case()
-        param["n_periods"] = int(param["n_periods"] * 3)
         for key in param["A"]:
-            param["A"][key] = param["A"][key] * 5
+            param["A"][key] = param["A"][key] * 3
         return param
 
     @staticmethod
     def _get_decrease_space_usage():
         param = NewTestcaseV2._get_baseline_case()
-        for key in param["H"]:
+        for key in param["K"]:
             param["K"][key] = 0
         return param
 
     @staticmethod
     def _get_increase_space_usage():
         param = NewTestcaseV2._get_baseline_case()
-        param["n_periods"] = int(param["n_periods"] * 3)
-        for key in param["H"]:
-            param["K"][key] = param["K"][key] * 5
+        for key in param["K"]:
+            param["K"][key] = param["K"][key] * 2
         return param

@@ -78,10 +78,10 @@ def main_v2():
         columns=["case_id", "seq_id", "mip_obj_val", "mip_time"]
     )
 
-    each_case_repeat = 100
+    each_case_repeat = 200
 
     # Solve all available test cases
-    for case_id in [0, 3, 5, 7]:
+    for case_id in range(9):
         for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
             start_time = time.time()
             mip_obj_val = solve_case_v2(case_id)
