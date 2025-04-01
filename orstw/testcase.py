@@ -524,7 +524,8 @@ class NewTestcaseV2:
     def _get_increase_processing_time():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["R"]:
-            param["R"][key] = int( param["R"][key] * 1.5)
+            if param["R"][key] > 1e-6:
+                param["R"][key] = int(round(param["R"][key] * 1.5))
         return param
 
     @staticmethod
