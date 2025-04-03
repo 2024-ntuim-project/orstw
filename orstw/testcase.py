@@ -330,9 +330,9 @@ class NewTestcaseV2:
 
     @staticmethod
     def _get_baseline_case():
-        n_orders = 30
+        n_orders = 20
         n_stations = 3
-        n_periods = 50
+        n_periods = 60
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -342,10 +342,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 20) * 480 for i in I
+                i: random.randint(5, 10) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(60, 180) for i in I for s in S
+                (i, s): random.randint(120, 240) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
@@ -382,9 +382,9 @@ class NewTestcaseV2:
         return param
 
     def _get_decrease_station_count():
-        n_orders = 30
+        n_orders = 15
         n_stations = 2
-        n_periods = 50
+        n_periods = 30
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -394,10 +394,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 20) * 480 for i in I
+                i: random.randint(5, 15) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(60, 180) for i in I for s in S
+                (i, s): random.randint(60, 240) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
@@ -435,9 +435,9 @@ class NewTestcaseV2:
 
     @staticmethod
     def _get_increase_station_count():
-        n_orders = 30
+        n_orders = 15
         n_stations = 5
-        n_periods = 50
+        n_periods = 30
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -447,10 +447,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 20) * 480 for i in I
+                i: random.randint(5, 10) * 480 for i in I
             },  # Different due date in minutes for each orderß
             "R": {
-                (i, s): random.randint(60, 180) for i in I for s in S
+                (i, s): random.randint(60, 240) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
@@ -539,7 +539,7 @@ class NewTestcaseV2:
     def _get_increase_setup_time():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["A"]:
-            param["A"][key] = param["A"][key] * 3
+            param["A"][key] = int(round(param["A"][key] * 1.5))
         return param
 
     @staticmethod
@@ -553,5 +553,5 @@ class NewTestcaseV2:
     def _get_increase_space_usage():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["K"]:
-            param["K"][key] = param["K"][key] * 2
+            param["K"][key] = int(round(param["K"][key] * 1.5))
         return param
