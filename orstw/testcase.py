@@ -1,4 +1,7 @@
 import random
+import os
+import pickle
+import time
 
 
 # testcase.py
@@ -292,7 +295,7 @@ class NewTestcaseV2:
     """
 
     @staticmethod
-    def get_sample_data(case_id=0):
+    def get_sample_data(case_id: int = 0, seq_id: int = 0):
         """Get sample data for different test cases.
 
         Args:
@@ -307,30 +310,48 @@ class NewTestcaseV2:
                 7: Decrease space
                 8: Increase space
         """
+
+        save_file_path = os.path.join(
+            os.path.dirname(__file__), "tmp", f"testcase_{case_id}_{seq_id}.pkl"
+        )
+
+        if os.path.exists(save_file_path):
+            with open(save_file_path, "rb") as f:
+                param = pickle.load(f)
+            return param
+
         if case_id == 0:
-            return NewTestcaseV2._get_baseline_case()
+            param = NewTestcaseV2._get_baseline_case()
         elif case_id == 1:
-            return NewTestcaseV2._get_decrease_station_count()
+            param = NewTestcaseV2._get_decrease_station_count()
         elif case_id == 2:
-            return NewTestcaseV2._get_increase_station_count()
+            param = NewTestcaseV2._get_increase_station_count()
         elif case_id == 3:
-            return NewTestcaseV2._get_decrease_processing_time()
+            param = NewTestcaseV2._get_decrease_processing_time()
         elif case_id == 4:
-            return NewTestcaseV2._get_increase_processing_time()
+            param = NewTestcaseV2._get_increase_processing_time()
         elif case_id == 5:
-            return NewTestcaseV2._get_decrease_setup_time()
+            param = NewTestcaseV2._get_decrease_setup_time()
         elif case_id == 6:
-            return NewTestcaseV2._get_increase_setup_time()
+            param = NewTestcaseV2._get_increase_setup_time()
         elif case_id == 7:
-            return NewTestcaseV2._get_decrease_space_usage()
+            param = NewTestcaseV2._get_decrease_space_usage()
         elif case_id == 8:
-            return NewTestcaseV2._get_increase_space_usage()
+            param = NewTestcaseV2._get_increase_space_usage()
         else:
             raise ValueError(f"Unknown case_id: {case_id}")
 
+        param["generated_at"] = time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.localtime(time.time())
+        )
+
+        with open(save_file_path, "wb") as f:
+            pickle.dump(param, f, pickle.HIGHEST_PROTOCOL)
+        return param
+
     @staticmethod
     def _get_baseline_case():
-        n_orders = 20
+        n_orders = 15
         n_stations = 3
         n_periods = 60
         minute_per_period = 480
@@ -342,10 +363,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 10) * 480 for i in I
+                i: random.randint(0, 10) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(120, 240) for i in I for s in S
+                (i, s): random.randint(120, 180) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
@@ -384,7 +405,7 @@ class NewTestcaseV2:
     def _get_decrease_station_count():
         n_orders = 15
         n_stations = 2
-        n_periods = 30
+        n_periods = 60
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -394,10 +415,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 15) * 480 for i in I
+                i: random.randint(0, 10) * 480 for i in I
             },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(60, 240) for i in I for s in S
+                (i, s): random.randint(120, 180) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S
@@ -437,7 +458,7 @@ class NewTestcaseV2:
     def _get_increase_station_count():
         n_orders = 15
         n_stations = 5
-        n_periods = 30
+        n_periods = 60
         minute_per_period = 480
         I = range(n_orders)
         S = range(n_stations)
@@ -447,10 +468,10 @@ class NewTestcaseV2:
             "n_periods": n_periods,
             "minute_per_period": minute_per_period,
             "D": {
-                i: random.randint(5, 10) * 480 for i in I
-            },  # Different due date in minutes for each orderß
+                i: random.randint(0, 10) * 480 for i in I
+            },  # Different due date in minutes for each order
             "R": {
-                (i, s): random.randint(60, 240) for i in I for s in S
+                (i, s): random.randint(120, 180) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
                 (i, s): random.randint(30, 60) for i in I for s in S

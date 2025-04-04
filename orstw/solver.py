@@ -6,7 +6,7 @@ from orstw.solution import Solution
 class ProductionSolver:
     def __init__(self, data):
         self.data = data
-        self.solver = pywraplp.Solver.CreateSolver("SCIP")
+        self.solver = pywraplp.Solver.CreateSolver("GUROBI")
         if not self.solver:
             raise Exception("Solver not found.")
         self.vars = {}

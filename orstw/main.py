@@ -7,6 +7,11 @@ import pandas as pd
 import time
 from tqdm import tqdm
 import os
+import logging
+import sys
+
+logging.basicConfig()
+logging.getLogger().setLevel(logging.CRITICAL)
 
 
 def solve_case(case_id):
@@ -63,8 +68,8 @@ def solve_case(case_id):
         print("The heuristic solution violates some constraints.")
 
 
-def solve_case_v2(case_id: int) -> float:
-    data = NewTestcaseV2.get_sample_data(case_id)
+def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
+    data = NewTestcaseV2.get_sample_data(case_id, seq_id)
     mip_solver_obj = NewProductionSolverV2(data)
     mip_solver_obj.build_model()
     mip_exact_solution = mip_solver_obj.solve_model()
@@ -81,10 +86,12 @@ def main_v2():
     each_case_repeat = 100
 
     # Solve all available test cases
-    for case_id in [0]:
-        for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
+    for case_id in range(9):
+        for seq_id in tqdm(
+            range(each_case_repeat), desc=f"Processing case:{case_id}", file=sys.stdout
+        ):
             start_time = time.time()
-            mip_obj_val = solve_case_v2(case_id)
+            mip_obj_val = solve_case_v2(case_id, seq_id)
             end_time = time.time()
             mip_result_df.loc[len(mip_result_df)] = {
                 "case_id": case_id,
@@ -93,9 +100,9 @@ def main_v2():
                 "mip_time": end_time - start_time,
             }
 
-    mip_result_df.to_csv(
-        os.path.join(os.path.dirname(__file__), "mip_result.csv"), index=False
-    )
+        mip_result_df.to_csv(
+            os.path.join(os.path.dirname(__file__), "mip_result.csv"), index=False
+        )
 
 
 def main():
