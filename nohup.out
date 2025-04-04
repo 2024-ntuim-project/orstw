@@ -1,0 +1,1882 @@
+Processing case:0:   0%|          | 0/100 [00:00<?, ?it/s]WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1743758607.441800 3595489 environment.cc:440] Found the Gurobi library in '/home/namwoam/gurobi1103/linux64/lib/libgurobi110.so.
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   1%|          | 1/100 [00:03<05:21,  3.25s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   2%|▏         | 2/100 [00:04<03:34,  2.19s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   3%|▎         | 3/100 [00:04<02:08,  1.32s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   4%|▍         | 4/100 [00:05<01:27,  1.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   5%|▌         | 5/100 [00:08<02:48,  1.77s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   6%|▌         | 6/100 [00:09<02:06,  1.34s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   7%|▋         | 7/100 [00:10<02:17,  1.48s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   8%|▊         | 8/100 [00:11<01:42,  1.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   9%|▉         | 9/100 [00:12<01:41,  1.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  10%|█         | 10/100 [00:12<01:29,  1.01it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  11%|█         | 11/100 [00:13<01:11,  1.24it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  12%|█▏        | 12/100 [00:13<00:57,  1.54it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  13%|█▎        | 13/100 [00:13<00:47,  1.85it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  14%|█▍        | 14/100 [00:14<00:39,  2.17it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  15%|█▌        | 15/100 [00:14<00:36,  2.30it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  16%|█▌        | 16/100 [00:15<00:35,  2.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  17%|█▋        | 17/100 [00:15<00:31,  2.61it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  18%|█▊        | 18/100 [00:15<00:30,  2.68it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  19%|█▉        | 19/100 [00:16<00:30,  2.69it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  20%|██        | 20/100 [00:16<00:28,  2.86it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  21%|██        | 21/100 [00:16<00:27,  2.92it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  22%|██▏       | 22/100 [00:16<00:25,  3.07it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  23%|██▎       | 23/100 [00:19<01:13,  1.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  24%|██▍       | 24/100 [00:20<01:08,  1.11it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  25%|██▌       | 25/100 [00:20<00:56,  1.34it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  26%|██▌       | 26/100 [00:20<00:44,  1.67it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  27%|██▋       | 27/100 [00:21<00:39,  1.86it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  28%|██▊       | 28/100 [00:21<00:36,  1.97it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  29%|██▉       | 29/100 [00:23<01:07,  1.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  30%|███       | 30/100 [00:26<01:54,  1.64s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  31%|███       | 31/100 [00:28<01:49,  1.58s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  32%|███▏      | 32/100 [00:28<01:21,  1.19s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  33%|███▎      | 33/100 [00:28<01:01,  1.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  34%|███▍      | 34/100 [00:32<01:45,  1.61s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  35%|███▌      | 35/100 [00:32<01:22,  1.27s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  36%|███▌      | 36/100 [00:34<01:31,  1.42s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  37%|███▋      | 37/100 [00:34<01:09,  1.10s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  38%|███▊      | 38/100 [00:35<01:08,  1.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  39%|███▉      | 39/100 [00:36<01:00,  1.01it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  40%|████      | 40/100 [00:36<00:48,  1.23it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  41%|████      | 41/100 [00:37<00:38,  1.51it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  42%|████▏     | 42/100 [00:37<00:32,  1.79it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  43%|████▎     | 43/100 [00:37<00:27,  2.10it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  44%|████▍     | 44/100 [00:38<00:25,  2.23it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  45%|████▌     | 45/100 [00:38<00:23,  2.30it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  46%|████▌     | 46/100 [00:38<00:20,  2.57it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  47%|████▋     | 47/100 [00:39<00:19,  2.66it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  48%|████▊     | 48/100 [00:39<00:19,  2.64it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  49%|████▉     | 49/100 [00:39<00:17,  2.84it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  50%|█████     | 50/100 [00:40<00:17,  2.90it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  51%|█████     | 51/100 [00:40<00:16,  2.98it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  52%|█████▏    | 52/100 [00:42<00:45,  1.06it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  53%|█████▎    | 53/100 [00:43<00:42,  1.11it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  54%|█████▍    | 54/100 [00:44<00:34,  1.35it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  55%|█████▌    | 55/100 [00:44<00:26,  1.67it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  56%|█████▌    | 56/100 [00:44<00:23,  1.84it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  57%|█████▋    | 57/100 [00:45<00:19,  2.15it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  58%|█████▊    | 58/100 [00:46<00:38,  1.10it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  59%|█████▉    | 59/100 [00:48<00:43,  1.05s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  60%|██████    | 60/100 [00:48<00:35,  1.11it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  61%|██████    | 61/100 [00:49<00:28,  1.39it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  62%|██████▏   | 62/100 [00:49<00:22,  1.70it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  63%|██████▎   | 63/100 [00:50<00:21,  1.74it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  64%|██████▍   | 64/100 [01:01<02:17,  3.82s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  65%|██████▌   | 65/100 [01:05<02:11,  3.75s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  66%|██████▌   | 66/100 [01:08<02:01,  3.57s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  67%|██████▋   | 67/100 [01:08<01:25,  2.60s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  68%|██████▊   | 68/100 [01:08<01:02,  1.94s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  69%|██████▉   | 69/100 [01:10<00:54,  1.75s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  70%|███████   | 70/100 [01:10<00:41,  1.40s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  71%|███████   | 71/100 [01:11<00:31,  1.09s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  72%|███████▏  | 72/100 [01:11<00:23,  1.19it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  73%|███████▎  | 73/100 [01:14<00:39,  1.46s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  74%|███████▍  | 74/100 [01:16<00:42,  1.64s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  75%|███████▌  | 75/100 [01:17<00:37,  1.51s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  76%|███████▌  | 76/100 [01:18<00:33,  1.40s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  77%|███████▋  | 77/100 [01:19<00:24,  1.06s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  78%|███████▊  | 78/100 [01:27<01:10,  3.21s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  79%|███████▉  | 79/100 [01:27<00:49,  2.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  80%|████████  | 80/100 [01:27<00:34,  1.74s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  81%|████████  | 81/100 [01:28<00:25,  1.32s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  82%|████████▏ | 82/100 [01:28<00:19,  1.06s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  83%|████████▎ | 83/100 [01:28<00:14,  1.21it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  84%|████████▍ | 84/100 [01:29<00:10,  1.47it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  85%|████████▌ | 85/100 [01:29<00:08,  1.79it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  86%|████████▌ | 86/100 [01:32<00:16,  1.20s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  87%|████████▋ | 87/100 [01:32<00:12,  1.06it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  88%|████████▊ | 88/100 [01:43<00:47,  4.00s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  89%|████████▉ | 89/100 [01:56<01:13,  6.65s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  90%|█████████ | 90/100 [01:59<00:55,  5.57s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  91%|█████████ | 91/100 [01:59<00:35,  3.99s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  92%|█████████▏| 92/100 [02:01<00:25,  3.20s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  93%|█████████▎| 93/100 [02:01<00:16,  2.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  94%|█████████▍| 94/100 [02:02<00:10,  1.75s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  95%|█████████▌| 95/100 [02:02<00:06,  1.32s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  96%|█████████▌| 96/100 [02:07<00:09,  2.47s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  97%|█████████▋| 97/100 [02:09<00:07,  2.48s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  98%|█████████▊| 98/100 [02:11<00:04,  2.23s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  99%|█████████▉| 99/100 [02:11<00:01,  1.64s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0: 100%|██████████| 100/100 [02:25<00:00,  5.33s/it]Processing case:0: 100%|██████████| 100/100 [02:25<00:00,  1.46s/it]
+Processing case:1:   0%|          | 0/100 [00:00<?, ?it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   1%|          | 1/100 [00:00<00:17,  5.80it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   2%|▏         | 2/100 [00:00<00:16,  5.98it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   3%|▎         | 3/100 [00:00<00:19,  5.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   4%|▍         | 4/100 [00:00<00:16,  5.65it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   5%|▌         | 5/100 [00:00<00:18,  5.16it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   6%|▌         | 6/100 [00:01<00:18,  4.98it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   7%|▋         | 7/100 [00:01<00:17,  5.17it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   8%|▊         | 8/100 [00:01<00:18,  5.01it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:   9%|▉         | 9/100 [00:01<00:18,  5.04it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  10%|█         | 10/100 [00:01<00:17,  5.27it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  11%|█         | 11/100 [00:02<00:15,  5.59it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  12%|█▏        | 12/100 [00:02<00:15,  5.73it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  13%|█▎        | 13/100 [00:02<00:14,  5.98it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  14%|█▍        | 14/100 [00:02<00:15,  5.60it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  15%|█▌        | 15/100 [00:02<00:16,  5.17it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  16%|█▌        | 16/100 [00:02<00:15,  5.53it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  17%|█▋        | 17/100 [00:03<00:14,  5.65it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  18%|█▊        | 18/100 [00:03<00:14,  5.64it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  19%|█▉        | 19/100 [00:03<00:13,  5.88it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  20%|██        | 20/100 [00:03<00:14,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  21%|██        | 21/100 [00:03<00:14,  5.31it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  22%|██▏       | 22/100 [00:04<00:15,  4.96it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  23%|██▎       | 23/100 [00:04<00:14,  5.22it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  24%|██▍       | 24/100 [00:04<00:13,  5.49it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  25%|██▌       | 25/100 [00:04<00:14,  5.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  26%|██▌       | 26/100 [00:04<00:13,  5.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  27%|██▋       | 27/100 [00:04<00:13,  5.56it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  28%|██▊       | 28/100 [00:05<00:13,  5.29it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  29%|██▉       | 29/100 [00:05<00:12,  5.69it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  30%|███       | 30/100 [00:05<00:11,  5.96it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  31%|███       | 31/100 [00:05<00:11,  5.89it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  32%|███▏      | 32/100 [00:05<00:12,  5.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  33%|███▎      | 33/100 [00:06<00:11,  5.58it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  34%|███▍      | 34/100 [00:06<00:11,  5.80it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  35%|███▌      | 35/100 [00:06<00:11,  5.89it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  36%|███▌      | 36/100 [00:06<00:11,  5.66it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  37%|███▋      | 37/100 [00:06<00:12,  5.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  38%|███▊      | 38/100 [00:07<00:12,  4.97it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  39%|███▉      | 39/100 [00:07<00:11,  5.12it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  40%|████      | 40/100 [00:07<00:11,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  41%|████      | 41/100 [00:07<00:11,  5.21it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  42%|████▏     | 42/100 [00:07<00:10,  5.40it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  43%|████▎     | 43/100 [00:07<00:10,  5.59it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  44%|████▍     | 44/100 [00:08<00:09,  5.86it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  45%|████▌     | 45/100 [00:08<00:10,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  46%|████▌     | 46/100 [00:08<00:09,  5.73it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  47%|████▋     | 47/100 [00:08<00:10,  5.26it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  48%|████▊     | 48/100 [00:08<00:09,  5.56it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  49%|████▉     | 49/100 [00:08<00:09,  5.42it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  50%|█████     | 50/100 [00:09<00:09,  5.14it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  51%|█████     | 51/100 [00:09<00:09,  5.43it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  52%|█████▏    | 52/100 [00:09<00:09,  5.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  53%|█████▎    | 53/100 [00:09<00:09,  5.09it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  54%|█████▍    | 54/100 [00:09<00:08,  5.30it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  55%|█████▌    | 55/100 [00:10<00:07,  5.63it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  56%|█████▌    | 56/100 [00:10<00:08,  5.11it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  57%|█████▋    | 57/100 [00:10<00:07,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  58%|█████▊    | 58/100 [00:10<00:07,  5.60it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  59%|█████▉    | 59/100 [00:10<00:07,  5.83it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  60%|██████    | 60/100 [00:11<00:06,  5.88it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  61%|██████    | 61/100 [00:11<00:07,  5.49it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  62%|██████▏   | 62/100 [00:11<00:06,  5.73it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  63%|██████▎   | 63/100 [00:11<00:06,  5.72it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  64%|██████▍   | 64/100 [00:11<00:07,  5.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  65%|██████▌   | 65/100 [00:12<00:07,  4.90it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  66%|██████▌   | 66/100 [00:12<00:06,  5.22it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  67%|██████▋   | 67/100 [00:12<00:06,  5.38it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  68%|██████▊   | 68/100 [00:12<00:06,  5.12it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  69%|██████▉   | 69/100 [00:12<00:05,  5.32it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  70%|███████   | 70/100 [00:12<00:05,  5.64it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  71%|███████   | 71/100 [00:13<00:05,  5.51it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  72%|███████▏  | 72/100 [00:13<00:04,  5.76it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  73%|███████▎  | 73/100 [00:13<00:05,  5.21it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  74%|███████▍  | 74/100 [00:13<00:04,  5.57it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  75%|███████▌  | 75/100 [00:13<00:04,  5.71it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  76%|███████▌  | 76/100 [00:13<00:04,  5.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  77%|███████▋  | 77/100 [00:14<00:04,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  78%|███████▊  | 78/100 [00:14<00:04,  5.24it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  79%|███████▉  | 79/100 [00:14<00:04,  4.96it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  80%|████████  | 80/100 [00:14<00:04,  4.91it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  81%|████████  | 81/100 [00:15<00:03,  4.84it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  82%|████████▏ | 82/100 [00:15<00:03,  4.76it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  83%|████████▎ | 83/100 [00:15<00:03,  5.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  84%|████████▍ | 84/100 [00:15<00:03,  5.14it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  85%|████████▌ | 85/100 [00:15<00:02,  5.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  86%|████████▌ | 86/100 [00:15<00:02,  5.64it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  87%|████████▋ | 87/100 [00:16<00:02,  5.90it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  88%|████████▊ | 88/100 [00:16<00:02,  5.88it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  89%|████████▉ | 89/100 [00:16<00:02,  4.88it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  90%|█████████ | 90/100 [00:16<00:01,  5.13it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  91%|█████████ | 91/100 [00:16<00:01,  5.34it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  92%|█████████▏| 92/100 [00:17<00:01,  5.64it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  93%|█████████▎| 93/100 [00:17<00:01,  5.85it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  94%|█████████▍| 94/100 [00:17<00:01,  5.18it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  95%|█████████▌| 95/100 [00:17<00:00,  5.16it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  96%|█████████▌| 96/100 [00:17<00:00,  5.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  97%|█████████▋| 97/100 [00:17<00:00,  5.57it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  98%|█████████▊| 98/100 [00:18<00:00,  5.32it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1:  99%|█████████▉| 99/100 [00:18<00:00,  5.60it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:1: 100%|██████████| 100/100 [00:18<00:00,  5.04it/s]Processing case:1: 100%|██████████| 100/100 [00:18<00:00,  5.39it/s]
+Processing case:2:   0%|          | 0/100 [00:00<?, ?it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   1%|          | 1/100 [00:03<05:55,  3.59s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   2%|▏         | 2/100 [00:05<03:57,  2.43s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   3%|▎         | 3/100 [00:23<15:25,  9.54s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   4%|▍         | 4/100 [00:25<10:30,  6.57s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   5%|▌         | 5/100 [00:26<07:14,  4.58s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   6%|▌         | 6/100 [09:27<4:53:11, 187.15s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   7%|▋         | 7/100 [09:34<3:18:43, 128.21s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   8%|▊         | 8/100 [09:36<2:14:47, 87.91s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:   9%|▉         | 9/100 [09:36<1:31:50, 60.56s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  10%|█         | 10/100 [09:40<1:04:19, 42.89s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  11%|█         | 11/100 [10:21<1:02:52, 42.39s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  12%|█▏        | 12/100 [14:05<2:23:19, 97.72s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  13%|█▎        | 13/100 [14:08<1:40:12, 69.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  14%|█▍        | 14/100 [14:15<1:12:08, 50.33s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  15%|█▌        | 15/100 [14:35<58:08, 41.04s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  16%|█▌        | 16/100 [14:35<40:21, 28.83s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  17%|█▋        | 17/100 [14:36<28:08, 20.35s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  18%|█▊        | 18/100 [14:36<19:39, 14.39s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  19%|█▉        | 19/100 [14:37<13:54, 10.31s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  20%|██        | 20/100 [14:38<09:54,  7.43s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  21%|██        | 21/100 [14:41<08:02,  6.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  22%|██▏       | 22/100 [14:42<06:02,  4.65s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  23%|██▎       | 23/100 [14:43<04:25,  3.45s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  24%|██▍       | 24/100 [14:45<03:50,  3.03s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  25%|██▌       | 25/100 [14:46<03:02,  2.44s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  26%|██▌       | 26/100 [14:47<02:31,  2.04s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  27%|██▋       | 27/100 [14:48<02:13,  1.83s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  28%|██▊       | 28/100 [14:49<01:54,  1.58s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  29%|██▉       | 29/100 [14:50<01:28,  1.25s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  30%|███       | 30/100 [14:50<01:12,  1.03s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  31%|███       | 31/100 [14:51<01:05,  1.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  32%|███▏      | 32/100 [14:53<01:22,  1.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  33%|███▎      | 33/100 [14:55<01:39,  1.49s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  34%|███▍      | 34/100 [15:01<03:05,  2.81s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  35%|███▌      | 35/100 [15:03<02:44,  2.54s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  36%|███▌      | 36/100 [15:04<02:13,  2.09s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  37%|███▋      | 37/100 [15:07<02:38,  2.52s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  38%|███▊      | 38/100 [15:09<02:08,  2.08s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  39%|███▉      | 39/100 [15:09<01:45,  1.73s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  40%|████      | 40/100 [15:10<01:22,  1.37s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  41%|████      | 41/100 [15:12<01:28,  1.50s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  42%|████▏     | 42/100 [15:22<04:02,  4.18s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  43%|████▎     | 43/100 [15:27<04:07,  4.35s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  44%|████▍     | 44/100 [15:33<04:37,  4.96s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  45%|████▌     | 45/100 [15:37<04:04,  4.44s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  46%|████▌     | 46/100 [15:39<03:22,  3.75s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  47%|████▋     | 47/100 [15:39<02:26,  2.76s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  48%|████▊     | 48/100 [15:40<01:55,  2.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  49%|████▉     | 49/100 [15:51<04:02,  4.75s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  50%|█████     | 50/100 [15:51<02:56,  3.52s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  51%|█████     | 51/100 [15:53<02:21,  2.88s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  52%|█████▏    | 52/100 [16:00<03:19,  4.15s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  53%|█████▎    | 53/100 [16:01<02:26,  3.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  54%|█████▍    | 54/100 [16:01<01:51,  2.43s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  55%|█████▌    | 55/100 [16:02<01:25,  1.89s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  56%|█████▌    | 56/100 [16:04<01:22,  1.87s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  57%|█████▋    | 57/100 [16:06<01:20,  1.87s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  58%|█████▊    | 58/100 [16:14<02:34,  3.67s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  59%|█████▉    | 59/100 [16:18<02:35,  3.79s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  60%|██████    | 60/100 [16:28<03:46,  5.66s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  61%|██████    | 61/100 [16:30<02:58,  4.57s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  62%|██████▏   | 62/100 [16:31<02:10,  3.43s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  63%|██████▎   | 63/100 [16:32<01:44,  2.83s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  64%|██████▍   | 64/100 [16:34<01:31,  2.54s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  65%|██████▌   | 65/100 [16:36<01:21,  2.33s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  66%|██████▌   | 66/100 [16:37<01:04,  1.89s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  67%|██████▋   | 67/100 [16:38<00:55,  1.67s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  68%|██████▊   | 68/100 [16:39<00:52,  1.63s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  69%|██████▉   | 69/100 [16:41<00:55,  1.80s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  70%|███████   | 70/100 [17:01<03:38,  7.27s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  71%|███████   | 71/100 [17:05<02:56,  6.08s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  72%|███████▏  | 72/100 [17:05<02:03,  4.40s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  73%|███████▎  | 73/100 [17:16<02:46,  6.17s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  74%|███████▍  | 74/100 [17:26<03:15,  7.53s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  75%|███████▌  | 75/100 [17:27<02:16,  5.46s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  76%|███████▌  | 76/100 [17:28<01:40,  4.21s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  77%|███████▋  | 77/100 [17:29<01:12,  3.14s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  78%|███████▊  | 78/100 [18:23<06:44, 18.40s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  79%|███████▉  | 79/100 [18:24<04:34, 13.09s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  80%|████████  | 80/100 [18:24<03:07,  9.38s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  81%|████████  | 81/100 [18:25<02:08,  6.78s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  82%|████████▏ | 82/100 [18:26<01:29,  4.95s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  83%|████████▎ | 83/100 [18:30<01:18,  4.64s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  84%|████████▍ | 84/100 [18:30<00:55,  3.45s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  85%|████████▌ | 85/100 [18:55<02:28,  9.90s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  86%|████████▌ | 86/100 [18:56<01:39,  7.09s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  87%|████████▋ | 87/100 [18:56<01:07,  5.20s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  88%|████████▊ | 88/100 [18:58<00:50,  4.23s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  89%|████████▉ | 89/100 [18:59<00:34,  3.10s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  90%|█████████ | 90/100 [19:00<00:24,  2.41s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  91%|█████████ | 91/100 [19:02<00:21,  2.41s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  92%|█████████▏| 92/100 [19:03<00:14,  1.85s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  93%|█████████▎| 93/100 [19:20<00:44,  6.41s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  94%|█████████▍| 94/100 [20:49<03:07, 31.17s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  95%|█████████▌| 95/100 [21:17<02:31, 30.24s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  96%|█████████▌| 96/100 [21:17<01:25, 21.38s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  97%|█████████▋| 97/100 [21:18<00:45, 15.10s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  98%|█████████▊| 98/100 [21:19<00:21, 10.79s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2:  99%|█████████▉| 99/100 [21:19<00:07,  7.72s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:2: 100%|██████████| 100/100 [21:20<00:00,  5.55s/it]Processing case:2: 100%|██████████| 100/100 [21:20<00:00, 12.80s/it]
+Processing case:3:   0%|          | 0/100 [00:00<?, ?it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   1%|          | 1/100 [00:00<00:37,  2.61it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   2%|▏         | 2/100 [00:00<00:31,  3.14it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   3%|▎         | 3/100 [00:00<00:29,  3.25it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   4%|▍         | 4/100 [00:01<00:28,  3.34it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   5%|▌         | 5/100 [00:01<00:30,  3.13it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   6%|▌         | 6/100 [00:02<00:34,  2.76it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   7%|▋         | 7/100 [00:02<00:34,  2.68it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   8%|▊         | 8/100 [00:02<00:31,  2.92it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:   9%|▉         | 9/100 [00:02<00:28,  3.15it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  10%|█         | 10/100 [00:03<00:27,  3.30it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  11%|█         | 11/100 [00:03<00:26,  3.35it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  12%|█▏        | 12/100 [00:03<00:27,  3.18it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  13%|█▎        | 13/100 [00:04<00:26,  3.25it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  14%|█▍        | 14/100 [00:04<00:26,  3.26it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  15%|█▌        | 15/100 [00:04<00:26,  3.17it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  16%|█▌        | 16/100 [00:05<00:27,  3.05it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  17%|█▋        | 17/100 [00:05<00:26,  3.10it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  18%|█▊        | 18/100 [00:05<00:25,  3.28it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  19%|█▉        | 19/100 [00:06<00:28,  2.86it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  20%|██        | 20/100 [00:06<00:26,  2.99it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  21%|██        | 21/100 [00:06<00:25,  3.15it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  22%|██▏       | 22/100 [00:07<00:24,  3.22it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  23%|██▎       | 23/100 [00:07<00:31,  2.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  24%|██▍       | 24/100 [00:08<00:28,  2.67it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  25%|██▌       | 25/100 [00:08<00:26,  2.83it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  26%|██▌       | 26/100 [00:08<00:24,  2.96it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  27%|██▋       | 27/100 [00:08<00:23,  3.15it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  28%|██▊       | 28/100 [00:09<00:22,  3.24it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  29%|██▉       | 29/100 [00:09<00:21,  3.31it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  30%|███       | 30/100 [00:09<00:22,  3.13it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  31%|███       | 31/100 [00:10<00:21,  3.23it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  32%|███▏      | 32/100 [00:10<00:20,  3.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  33%|███▎      | 33/100 [00:10<00:19,  3.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  34%|███▍      | 34/100 [00:10<00:19,  3.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  35%|███▌      | 35/100 [00:11<00:18,  3.55it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  36%|███▌      | 36/100 [00:11<00:18,  3.41it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  37%|███▋      | 37/100 [00:11<00:18,  3.38it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  38%|███▊      | 38/100 [00:12<00:18,  3.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  39%|███▉      | 39/100 [00:12<00:17,  3.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  40%|████      | 40/100 [00:12<00:17,  3.39it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  41%|████      | 41/100 [00:13<00:18,  3.27it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  42%|████▏     | 42/100 [00:13<00:17,  3.32it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  43%|████▎     | 43/100 [00:13<00:17,  3.35it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  44%|████▍     | 44/100 [00:13<00:16,  3.36it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  45%|████▌     | 45/100 [00:14<00:15,  3.47it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  46%|████▌     | 46/100 [00:14<00:15,  3.51it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  47%|████▋     | 47/100 [00:14<00:15,  3.39it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  48%|████▊     | 48/100 [00:15<00:16,  3.07it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  49%|████▉     | 49/100 [00:15<00:15,  3.20it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  50%|█████     | 50/100 [00:15<00:15,  3.24it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  51%|█████     | 51/100 [00:16<00:14,  3.38it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  52%|█████▏    | 52/100 [00:16<00:14,  3.34it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  53%|█████▎    | 53/100 [00:16<00:14,  3.29it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  54%|█████▍    | 54/100 [00:16<00:13,  3.42it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  55%|█████▌    | 55/100 [00:17<00:13,  3.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  56%|█████▌    | 56/100 [00:17<00:13,  3.33it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  57%|█████▋    | 57/100 [00:17<00:12,  3.33it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  58%|█████▊    | 58/100 [00:18<00:13,  3.16it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  59%|█████▉    | 59/100 [00:18<00:12,  3.22it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  60%|██████    | 60/100 [00:18<00:12,  3.33it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  61%|██████    | 61/100 [00:21<00:36,  1.07it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  62%|██████▏   | 62/100 [00:21<00:28,  1.33it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  63%|██████▎   | 63/100 [00:21<00:22,  1.65it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  64%|██████▍   | 64/100 [00:22<00:18,  1.96it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  65%|██████▌   | 65/100 [00:22<00:15,  2.29it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  66%|██████▌   | 66/100 [00:22<00:13,  2.59it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  67%|██████▋   | 67/100 [00:22<00:11,  2.78it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  68%|██████▊   | 68/100 [00:23<00:10,  2.98it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  69%|██████▉   | 69/100 [00:23<00:09,  3.13it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  70%|███████   | 70/100 [00:23<00:09,  3.08it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  71%|███████   | 71/100 [00:24<00:09,  3.21it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  72%|███████▏  | 72/100 [00:24<00:08,  3.28it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  73%|███████▎  | 73/100 [00:24<00:07,  3.40it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  74%|███████▍  | 74/100 [00:24<00:07,  3.46it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  75%|███████▌  | 75/100 [00:25<00:07,  3.49it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  76%|███████▌  | 76/100 [00:25<00:06,  3.56it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  77%|███████▋  | 77/100 [00:25<00:06,  3.62it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  78%|███████▊  | 78/100 [00:26<00:06,  3.45it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  79%|███████▉  | 79/100 [00:26<00:06,  3.41it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  80%|████████  | 80/100 [00:26<00:05,  3.50it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  81%|████████  | 81/100 [00:26<00:05,  3.53it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  82%|████████▏ | 82/100 [00:27<00:05,  3.58it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  83%|████████▎ | 83/100 [00:27<00:04,  3.58it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  84%|████████▍ | 84/100 [00:27<00:04,  3.56it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  85%|████████▌ | 85/100 [00:28<00:05,  2.97it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  86%|████████▌ | 86/100 [00:28<00:04,  3.08it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  87%|████████▋ | 87/100 [00:28<00:04,  3.23it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  88%|████████▊ | 88/100 [00:29<00:03,  3.32it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  89%|████████▉ | 89/100 [00:29<00:03,  3.44it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  90%|█████████ | 90/100 [00:29<00:03,  2.94it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  91%|█████████ | 91/100 [00:30<00:02,  3.07it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  92%|█████████▏| 92/100 [00:30<00:02,  3.18it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  93%|█████████▎| 93/100 [00:30<00:02,  3.35it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  94%|█████████▍| 94/100 [00:30<00:01,  3.28it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  95%|█████████▌| 95/100 [00:31<00:01,  3.38it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  96%|█████████▌| 96/100 [00:31<00:01,  3.39it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  97%|█████████▋| 97/100 [00:31<00:00,  3.08it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  98%|█████████▊| 98/100 [00:32<00:00,  3.12it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3:  99%|█████████▉| 99/100 [00:32<00:00,  3.24it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:3: 100%|██████████| 100/100 [00:32<00:00,  3.30it/s]Processing case:3: 100%|██████████| 100/100 [00:32<00:00,  3.05it/s]
+Processing case:4:   0%|          | 0/100 [00:00<?, ?it/s]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   1%|          | 1/100 [01:30<2:28:36, 90.06s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   2%|▏         | 2/100 [01:30<1:00:53, 37.28s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   3%|▎         | 3/100 [08:34<5:46:08, 214.10s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   4%|▍         | 4/100 [11:12<5:06:36, 191.63s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   5%|▌         | 5/100 [11:12<3:14:19, 122.73s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   6%|▌         | 6/100 [11:14<2:07:51, 81.62s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   7%|▋         | 7/100 [11:14<1:25:21, 55.07s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   8%|▊         | 8/100 [11:15<57:46, 37.68s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:   9%|▉         | 9/100 [27:42<8:27:18, 334.49s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  10%|█         | 10/100 [28:31<6:09:36, 246.41s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  11%|█         | 11/100 [28:34<4:14:53, 171.83s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  12%|█▏        | 12/100 [28:35<2:55:40, 119.78s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  13%|█▎        | 13/100 [28:35<2:01:11, 83.58s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  14%|█▍        | 14/100 [29:18<1:42:23, 71.43s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  15%|█▌        | 15/100 [29:20<1:11:19, 50.35s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  16%|█▌        | 16/100 [30:11<1:11:05, 50.78s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  17%|█▋        | 17/100 [30:26<54:57, 39.72s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  18%|█▊        | 18/100 [30:46<46:20, 33.91s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  19%|█▉        | 19/100 [30:52<34:18, 25.41s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  20%|██        | 20/100 [31:08<30:09, 22.62s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  21%|██        | 21/100 [31:09<21:34, 16.38s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  22%|██▏       | 22/100 [31:28<22:11, 17.07s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  23%|██▎       | 23/100 [31:33<17:13, 13.42s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  24%|██▍       | 24/100 [31:48<17:35, 13.88s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  25%|██▌       | 25/100 [31:50<12:52, 10.30s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  26%|██▌       | 26/100 [31:57<11:32,  9.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  27%|██▋       | 27/100 [31:58<08:21,  6.87s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  28%|██▊       | 28/100 [32:38<19:59, 16.67s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  29%|██▉       | 29/100 [32:38<13:54, 11.76s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  30%|███       | 30/100 [32:39<10:00,  8.58s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  31%|███       | 31/100 [32:39<07:01,  6.10s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  32%|███▏      | 32/100 [2:13:13<34:16:18, 1814.39s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  33%|███▎      | 33/100 [2:13:40<23:47:20, 1278.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  34%|███▍      | 34/100 [2:13:41<16:24:24, 894.92s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  35%|███▌      | 35/100 [2:15:06<11:46:13, 651.90s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  36%|███▌      | 36/100 [2:15:07<8:07:04, 456.64s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  37%|███▋      | 37/100 [2:15:08<5:36:06, 320.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  38%|███▊      | 38/100 [2:15:45<4:03:00, 235.17s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  39%|███▉      | 39/100 [2:21:51<4:38:54, 274.34s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  40%|████      | 40/100 [2:21:53<3:12:33, 192.55s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  41%|████      | 41/100 [2:21:53<2:12:40, 134.92s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  42%|████▏     | 42/100 [2:21:54<1:31:38, 94.80s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  43%|████▎     | 43/100 [2:21:55<1:03:19, 66.66s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  44%|████▍     | 44/100 [2:38:46<5:26:31, 349.85s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  45%|████▌     | 45/100 [2:40:03<4:05:46, 268.12s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  46%|████▌     | 46/100 [2:56:43<7:18:46, 487.52s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  47%|████▋     | 47/100 [2:56:43<5:01:35, 341.42s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  48%|████▊     | 48/100 [2:58:21<3:52:30, 268.29s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  49%|████▉     | 49/100 [2:58:23<2:40:02, 188.29s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  50%|█████     | 50/100 [2:58:26<1:50:44, 132.88s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  51%|█████     | 51/100 [2:58:36<1:18:23, 96.00s/it] Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  52%|█████▏    | 52/100 [2:58:38<54:10, 67.72s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  53%|█████▎    | 53/100 [3:00:25<1:02:17, 79.53s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  54%|█████▍    | 54/100 [3:00:30<43:51, 57.20s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  55%|█████▌    | 55/100 [3:10:01<2:38:24, 211.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  56%|█████▌    | 56/100 [3:15:27<3:00:17, 245.84s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  57%|█████▋    | 57/100 [3:17:11<2:25:33, 203.11s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  58%|█████▊    | 58/100 [3:38:35<6:09:19, 527.60s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  59%|█████▉    | 59/100 [3:38:36<4:12:32, 369.56s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  60%|██████    | 60/100 [3:38:37<2:52:31, 258.80s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  61%|██████    | 61/100 [3:39:10<2:04:20, 191.28s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  62%|██████▏   | 62/100 [3:39:16<1:25:47, 135.47s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  63%|██████▎   | 63/100 [3:39:16<58:32, 94.93s/it]   Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  64%|██████▍   | 64/100 [3:39:16<39:57, 66.58s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  65%|██████▌   | 65/100 [3:39:17<27:14, 46.71s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  66%|██████▌   | 66/100 [3:47:15<1:39:49, 176.18s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  67%|██████▋   | 67/100 [3:47:15<1:07:53, 123.45s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:4:  68%|██████▊   | 68/100 [3:48:08<54:33, 102.28s/it]  Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
