@@ -78,12 +78,12 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
 
 
 def main_v2():
-    random.seed(42)
+    random.seed(30)
     mip_result_df = pd.DataFrame(
         columns=["case_id", "seq_id", "mip_obj_val", "mip_time"]
     )
 
-    each_case_repeat = 100
+    each_case_repeat = 200
 
     # Solve all available test cases
     for case_id in range(9):
@@ -106,7 +106,7 @@ def main_v2():
 
 
 def main():
-    random.seed(42)
+    random.seed(30)
     # Solve all available test cases
     for case_id in range(3):  # 0: small, 1: medium, 2: large
         solve_case(case_id)
