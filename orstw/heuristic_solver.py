@@ -495,3 +495,69 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
                     for s in d["machine_groups"][g]
                     for i in I
                 ) >= 1e-6
+
+
+class NewHeuristicSolverV2(NewHeuristicSolverV1):
+    def __init__(self, data):
+        super().__init__(data)
+
+    def solve_model(self):
+        # get in what order the orders should be processed
+        # sorted by self.data["D"]
+        # e.g. self.data["D"] = [1, 3, 2] -> process_sequence = [0, 2, 1]
+        process_sequence = sorted(
+            range(len(self.data["D"])), key=lambda x: self.data["D"][x]
+        )
+
+        for order_id in process_sequence:
+            scheduled = False
+            for t in range(self.data["D"][order_id] + 1, self.period_cnt):
+                scheduling_result = self._schedule_backword(order_id, t)
+                if scheduling_result is not None:
+                    self._apply_scheduling_result(order_id, scheduling_result)
+                    scheduled = True
+                    break
+
+            if not scheduled:
+                raise Exception(f"Order {order_id} cannot be scheduled")
+
+    def _schedule_backword(self, order_id, time):
+        pass
+
+    def _check_residual(self, stage_id, time):
+        time_constraint = self.d["minute_per_period"]
+        machine_group_index = -1
+        for i in range(len(self.data["machine_groups"])):
+            if stage_id in self.data["machine_groups"][i]:
+                machine_group_index = i
+                break
+        assert machine_group_index != -1
+        space_constraint = self.data["H"][machine_group_index]
+
+        # calculate the residual time
+
+        residule_time = time_constraint
+
+        for i in range(self.data["n_orders"]):
+            if (
+                self.x[time, stage_id, i] > 1e-4
+                and self.data["R"][(i, stage_id)] > 1e-4
+            ):
+                residule_time -= self.x[time, stage_id, i]
+                residule_time -= self.data["A"][(i, stage_id)]
+
+            assert residule_time >= 0
+            # calculate the residual space
+        residual_space = space_constraint
+
+        for i in range(self.data["n_orders"]):
+            for t in range(time):
+                for s in range(self.data["machine_groups"][machine_group_index]):
+                    if self.x[t, s, i] > 1e-4 and self.data["R"][(i, s)] > 1e-4:
+                        residual_space -= self.data["K"][(i, s)] * (
+                            self.x[t, s, i] / self.data["R"][(i, s)]
+                        )
+                        if machine_group_index != 0:
+                            pass
+                        # TODO: implement this
+
