@@ -527,7 +527,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
         sol = Solution(self._calculate_objective_value())
         return sol
 
-    def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=True):
+    def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=False):
         for (t, stage_id, order_id), processing_time in scheduling_result.items():
             self.x[t, stage_id, order_id] = processing_time
             if dev:
@@ -567,7 +567,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             print(f"True stages for order {order_id}: {true_stages}")
         return true_stages
 
-    def _schedule_backword(self, order_id, time, dev=True):
+    def _schedule_backword(self, order_id, time, dev=False):
         result = {}
         t = time
         # get true stages, some might be skipped
@@ -593,7 +593,6 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 avaliable_space = residule_space_higher_bound - used_space
                 if avaliable_space < 0:
                     break
-                
 
                 # given residule_time and residual_space
                 # we have the constraint that:
@@ -712,7 +711,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
         return h_prev, h_next
 
-    def _check_residual(self, stage_id, time, dev=True):
+    def _check_residual(self, stage_id, time, dev=False):
         if dev:
             print("Checking residual for stage_id:", stage_id, "at time:", time)
         time_constraint = self.data["minute_per_period"]
