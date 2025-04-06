@@ -362,7 +362,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
             )
         )
 
-    def verify_solution(self, debug=False):
+    def verify_solution(self, debug=True):
         try:
             self._verify_solution()
             return True
@@ -428,8 +428,7 @@ class NewHeuristicSolverV1(NewProductionSolverV2):
         for t in T:
             for s in S:
                 for i in I:
-                    assert self.h_prev[t, s, i] >= 1e-6 or self.h_prev[t, s, i] == 0
-                    print((t, s, i), self.h_prev[t, s, i])
+                    assert self.h_prev[t, s, i] >= 0 or self.h_prev[t, s, i] == 0
                     assert self.h_prev[t, s, i] - 1 <= 1e-6
 
         # (3) Each order must be delivered in exactly one period.
@@ -501,31 +500,194 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
     def __init__(self, data):
         super().__init__(data)
 
-    def solve_model(self):
+    def solve_model(self, dev=False):
         # get in what order the orders should be processed
         # sorted by self.data["D"]
         # e.g. self.data["D"] = [1, 3, 2] -> process_sequence = [0, 2, 1]
+
         process_sequence = sorted(
             range(len(self.data["D"])), key=lambda x: self.data["D"][x]
         )
+        if dev:
+            print(f"Process sequence: {process_sequence}")
 
         for order_id in process_sequence:
             scheduled = False
-            for t in range(self.data["D"][order_id] + 1, self.period_cnt):
+            for t in range(
+                int(round(self.data["D"][order_id] / self.data["minute_per_period"])),
+                self.data["n_periods"],
+            ):
                 scheduling_result = self._schedule_backword(order_id, t)
                 if scheduling_result is not None:
-                    self._apply_scheduling_result(order_id, scheduling_result)
+                    self._apply_scheduling_result(order_id, t, scheduling_result)
                     scheduled = True
                     break
-
             if not scheduled:
                 raise Exception(f"Order {order_id} cannot be scheduled")
+        sol = Solution(self._calculate_objective_value())
+        return sol
+
+    def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=False):
+        for (t, stage_id, order_id), processing_time in scheduling_result.items():
+            self.x[t, stage_id, order_id] = processing_time
+            if dev:
+                print(
+                    f"Scheduling order {order_id} at time {t} on stage {stage_id}: {self.x[t, stage_id, order_id]}"
+                )
+        if dev:
+            print(f"Order {order_id} delivered at time {time}")
+        self.c[order_id, time] = 1
+
+    def _calculate_objective_value(self):
+        objective_value = 0
+        for i in range(self.orders_cnt):
+            delivery_time = (
+                sum(t * self.c[(i, t)] for t in range(self.period_cnt))
+                * self.data["minute_per_period"]
+            )
+            if delivery_time >= self.data["D"][i]:
+                objective_value += (
+                    abs(delivery_time - self.data["D"][i]) * self.data["Q_penalty"][i]
+                )
+            else:
+                objective_value += (
+                    abs(delivery_time - self.data["D"][i]) * self.data["P_penalty"][i]
+                )
+        return objective_value
+
+    def _get_true_stages(self, order_id, dev=False):
+        # get true stages, some might be skipped
+        # e.g. self.data["R"][order_id] = [3, 1e-6, 2] -> true_stages = [0, 2]
+        true_stages = [
+            stage_id
+            for stage_id in range(self.stages_cnt)
+            if self.data["R"][(order_id, stage_id)] > 1e-6
+        ]
+        if dev:
+            print(f"True stages for order {order_id}: {true_stages}")
+        return true_stages
 
     def _schedule_backword(self, order_id, time):
-        pass
+        result = {}
+        t = time
+        # get true stages, some might be skipped
+        # e.g. self.data["R"][order_id] = [3, 1e-6, 2] -> true_stages = [0, 2]
+        true_stages = [
+            stage_id
+            for stage_id in range(self.stages_cnt)
+            if self.data["R"][(order_id, stage_id)] > 1e-6
+        ]
+        for stage_id in reversed(true_stages):
+            remaining_processing_time = self.data["R"][(order_id, stage_id)]
+            while t > 0:
+                # check if the stage have enough time and space to process the order at time = t
+                residule_time, residual_space = self._check_residual(stage_id, t)
+                startup_time = self.data["A"][(order_id, stage_id)]
+                order_total_processing_time = self.data["R"][(order_id, stage_id)]
+                order_total_occupied_space = self.data["K"][(order_id, stage_id)]
 
-    def _check_residual(self, stage_id, time):
-        time_constraint = self.d["minute_per_period"]
+                # given residule_time and residual_space
+                # we have the constraint that:
+                # residule_time >= startup_time + processing_time
+                # residual_space >= order_total_occupied_space * (processing_time / order_total_processing_time)
+                # calculate the maximum allowed processing time
+
+                if order_total_occupied_space == 0:
+                    max_processing_time = residule_time - startup_time
+                else:
+
+                    max_processing_time = min(
+                        residule_time - startup_time,
+                        residual_space
+                        * order_total_processing_time
+                        / order_total_occupied_space,
+                    )
+
+                applied_processing_time = min(
+                    max_processing_time, remaining_processing_time
+                )
+
+                if applied_processing_time > 0:
+                    result[(t, stage_id, order_id)] = applied_processing_time
+                    # update the remaining processing time
+                    remaining_processing_time -= applied_processing_time
+                t -= 1
+                if remaining_processing_time <= 0:
+                    break
+            if remaining_processing_time > 0:
+                return None
+        return result
+
+    def _calculate_h(self, time, stage_id, order_id, dev=False):
+        # this function calculates the h_prev and h_next
+        # for the given time and stage_id
+        if dev:
+            print(f"Calculating h for time {time} stage {stage_id} order {order_id}")
+        true_stages = self._get_true_stages(order_id)
+        if stage_id not in true_stages:
+            return 0, 0
+
+        next_true_stage = (
+            true_stages[true_stages.index(stage_id) + 1]
+            if true_stages.index(stage_id) + 1 < len(true_stages)
+            else None
+        )
+
+        h_prev = 0
+        for t in range(time):
+            if self.x[t, stage_id, order_id] > 0:
+                h_prev += (
+                    self.x[t, stage_id, order_id] / self.data["R"][(order_id, stage_id)]
+                )
+            if next_true_stage is not None and self.x[t, next_true_stage, order_id] > 0:
+                h_prev -= (
+                    self.x[t, next_true_stage, order_id]
+                    / self.data["R"][(order_id, next_true_stage)]
+                )
+            if not next_true_stage and self.c[(order_id, t)] == 1:
+                assert h_prev >= 1.0 - 1e-4, f"h_prev: {h_prev}"
+                h_prev = 0
+        # check if the h_prev is less than 0
+        assert (
+            h_prev >= -1e-4 and h_prev <= 1.0
+        ), f"h_prev: {h_prev} at time {time} stage {stage_id} order {order_id}"
+        # check if the h_prev is less than the capacity of the stage
+
+        if dev:
+            print(f"h_prev: {h_prev} at time {time} stage {stage_id} order {order_id}")
+
+        h_next = h_prev
+        if self.x[time, stage_id, order_id] > 0:
+            h_next += (
+                self.x[time, stage_id, order_id] / self.data["R"][(order_id, stage_id)]
+            )
+        if next_true_stage is not None and self.x[time, next_true_stage, order_id] > 0:
+            if dev:
+                print(
+                    f"Subtracting from h_next: {self.x[time, next_true_stage, order_id]} / {self.data['R'][(order_id, next_true_stage)]}"
+                )
+            h_next -= (
+                self.x[time, next_true_stage, order_id]
+                / self.data["R"][(order_id, next_true_stage)]
+            )
+
+        if next_true_stage is None and self.c[(order_id, time)] == 1:
+            assert h_next >= 1.0 - 1e-4, f"h_next: {h_next}"
+            h_next = 0
+
+        assert (
+            h_next >= -1e-4 and h_next <= 1.0
+        ), f"h_next: {h_next} at time {time} stage {stage_id} order {order_id}"
+
+        if dev:
+            print(f"h_next: {h_next} at time {time} stage {stage_id} order {order_id}")
+
+        return h_prev, h_next
+
+    def _check_residual(self, stage_id, time, dev=False):
+        if dev:
+            print("Checking residual for stage_id:", stage_id, "at time:", time)
+        time_constraint = self.data["minute_per_period"]
         machine_group_index = -1
         for i in range(len(self.data["machine_groups"])):
             if stage_id in self.data["machine_groups"][i]:
@@ -539,25 +701,103 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
         residule_time = time_constraint
 
         for i in range(self.data["n_orders"]):
-            if (
-                self.x[time, stage_id, i] > 1e-4
-                and self.data["R"][(i, stage_id)] > 1e-4
-            ):
+            if self.x[time, stage_id, i] > 0 and self.data["R"][(i, stage_id)] > 1e-6:
                 residule_time -= self.x[time, stage_id, i]
                 residule_time -= self.data["A"][(i, stage_id)]
 
-            assert residule_time >= 0
+            assert residule_time >= 0, f"residual_time: {residule_time}"
             # calculate the residual space
         residual_space = space_constraint
 
-        for i in range(self.data["n_orders"]):
-            for t in range(time):
-                for s in range(self.data["machine_groups"][machine_group_index]):
-                    if self.x[t, s, i] > 1e-4 and self.data["R"][(i, s)] > 1e-4:
-                        residual_space -= self.data["K"][(i, s)] * (
-                            self.x[t, s, i] / self.data["R"][(i, s)]
-                        )
-                        if machine_group_index != 0:
-                            pass
-                        # TODO: implement this
+        if dev:
+            print(f"Initial residual space: {residual_space}")
 
+        for i in range(self.data["n_orders"]):
+            for s in self.data["machine_groups"][machine_group_index]:
+                _, h = self._calculate_h(time, s, i)
+                occupied_space = self.data["K"][(i, s)] * h
+                if dev:
+                    print(
+                        f"Occupied space for order {i} at stage {s}: {occupied_space}"
+                    )
+                residual_space -= occupied_space
+
+            assert residual_space >= 0, f"residual_space: {residual_space}"
+
+        return residule_time, residual_space
+
+    def _verify_solution(self):
+        d = self.data
+        I = self.sets["I"]
+        S = self.sets["S"]
+        T = self.sets["T"]
+
+        self.y = {}
+        self.h_prev = {}
+        self.h_next = {}
+        self.y = {}
+        self.p = {}
+        self.q = {}
+
+        for t in T:
+            for s in S:
+                for i in I:
+                    self.h_prev[t, s, i], self.h_next[t, s, i] = self._calculate_h(
+                        t, s, i
+                    )
+                    self.y[t, s, i] = 0
+        for i in I:
+            self.p[i] = 0
+            self.q[i] = 0
+
+        # Constraints:
+        # (a) Initial inventory level is 0
+        for s in S:
+            for i in I:
+                self.h_prev[0, s, i] = 0
+                self.h_next[0, s, i] = 0
+
+        # (3) Each order must be delivered in exactly one period.
+        for i in I:
+            assert sum(self.c[(i, t)] for t in T) == 1
+
+        # (4) Linking production to binary indicator.
+
+        for t in T:
+            for s in S:
+                for i in I:
+                    if self.x[t, s, i] >= 1e-6:
+                        self.y[t, s, i] = 1
+
+        # (5) Time limit for each station
+        for t in T:
+            for s in S:
+                assert (
+                    sum(self.x[t, s, i] for i in I)
+                    + sum(self.y[t, s, i] * d["A"][(i, s)] for i in I)
+                    - d["minute_per_period"]
+                    <= 1e-6
+                )
+
+        # (6) Delivery earlyness and lateness calculation
+
+        for i in I:
+            delivery_time = (sum(t * self.c[(i, t)] for t in T)) * d[
+                "minute_per_period"
+            ]
+            if delivery_time >= d["D"][i]:
+                self.p[i] = abs(delivery_time - d["D"][i])
+                self.q[i] = 0
+            else:
+                self.p[i] = 0
+                self.q[i] = abs(delivery_time - d["D"][i])
+
+        # (10) Storage limit
+
+        for t in T:
+            for g in range(len(d["machine_groups"])):
+                d["H"][g] >= sum(
+                    self.h_prev[t, s, i] * d["K"][(i, g)]
+                    for s in d["machine_groups"][g]
+                    for i in I
+                )

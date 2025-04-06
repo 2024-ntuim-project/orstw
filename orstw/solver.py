@@ -296,7 +296,8 @@ class NewProductionSolverV1(ProductionSolver):
 
 class NewProductionSolverV2(ProductionSolver):
     def __init__(self, data):
-        super().__init__(data)
+        self.data = data
+        self.vars = {}
 
     def build_model(self):
         d = self.data

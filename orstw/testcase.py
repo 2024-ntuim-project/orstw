@@ -295,7 +295,7 @@ class NewTestcaseV2:
     """
 
     @staticmethod
-    def get_sample_data(case_id: int = 0, seq_id: int = 0):
+    def get_sample_data(case_id: int = 0, seq_id: int = 0, dev: bool = False):
         """Get sample data for different test cases.
 
         Args:
@@ -318,6 +318,9 @@ class NewTestcaseV2:
         if os.path.exists(save_file_path):
             with open(save_file_path, "rb") as f:
                 param = pickle.load(f)
+            if dev:
+                print(f"Loaded from {save_file_path}")
+                print(param)
             return param
 
         if case_id == 0:

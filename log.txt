@@ -1,0 +1,40 @@
+Processing case:0:   0%|          | 0/200 [00:00<?, ?it/s]Processing case_id: 0, seq_id: 0
+Processing case_id: 0, seq_id: 1
+Processing case_id: 0, seq_id: 2
+Processing case_id: 0, seq_id: 3
+Processing case_id: 0, seq_id: 4
+Processing case_id: 0, seq_id: 5
+Processing case_id: 0, seq_id: 6
+Processing case_id: 0, seq_id: 7
+Processing case_id: 0, seq_id: 8
+Processing case_id: 0, seq_id: 9
+Processing case_id: 0, seq_id: 10
+Processing case:0:   6%|▌         | 11/200 [00:00<00:01, 99.63it/s]Processing case_id: 0, seq_id: 11
+Processing case_id: 0, seq_id: 12
+Processing case_id: 0, seq_id: 13
+Processing case_id: 0, seq_id: 14
+Processing case_id: 0, seq_id: 15
+Processing case_id: 0, seq_id: 16
+Processing case_id: 0, seq_id: 17
+Processing case_id: 0, seq_id: 18
+Processing case_id: 0, seq_id: 19
+Processing case_id: 0, seq_id: 20
+Processing case:0:  10%|█         | 21/200 [00:00<00:01, 97.87it/s]Processing case_id: 0, seq_id: 21
+Processing case_id: 0, seq_id: 22
+Processing case_id: 0, seq_id: 23
+Processing case_id: 0, seq_id: 24
+Processing case_id: 0, seq_id: 25
+Processing case_id: 0, seq_id: 26
+Processing case_id: 0, seq_id: 27
+Processing case_id: 0, seq_id: 28
+Processing case_id: 0, seq_id: 29
+Processing case_id: 0, seq_id: 30
+Processing case_id: 0, seq_id: 31
+Processing case:0:  16%|█▌        | 32/200 [00:00<00:01, 100.34it/s]Processing case_id: 0, seq_id: 32
+Processing case_id: 0, seq_id: 33
+Processing case_id: 0, seq_id: 34
+Processing case_id: 0, seq_id: 35
+Processing case_id: 0, seq_id: 36
+Processing case_id: 0, seq_id: 37
+Processing case_id: 0, seq_id: 38
+Processing case:0:  19%|█▉        | 38/200 [00:00<00:01, 100.15it/s]
