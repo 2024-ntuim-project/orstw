@@ -143,7 +143,9 @@ class HeuristicSolver:
 
 class NewHeuristicSolverV1(NewProductionSolverV2):
     def __init__(self, data):
-        super().__init__(data)
+        self.data = data
+        self.solver = None
+        self.vars = {}
         self.alpha = data["alpha"]
         self.beta = data["beta"]
         self.stages_cnt = data["n_stations"]

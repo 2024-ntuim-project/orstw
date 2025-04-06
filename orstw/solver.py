@@ -296,6 +296,9 @@ class NewProductionSolverV1(ProductionSolver):
 
 class NewProductionSolverV2(ProductionSolver):
     def __init__(self, data):
+        self.solver = pywraplp.Solver.CreateSolver("GUROBI")
+        if not self.solver:
+            raise Exception("Solver not found.")
         self.data = data
         self.vars = {}
 
