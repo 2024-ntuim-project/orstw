@@ -86,7 +86,7 @@ def main_v2():
     each_case_repeat = 200
 
     # Solve all available test cases
-    for case_id in [8]:
+    for case_id in range(9):
         for seq_id in tqdm(
             range(each_case_repeat), desc=f"Processing case:{case_id}", file=sys.stdout
         ):
