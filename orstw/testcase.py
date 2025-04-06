@@ -546,7 +546,7 @@ class NewTestcaseV2:
         param = NewTestcaseV2._get_baseline_case()
         for key in param["R"]:
             if param["R"][key] > 1e-6:
-                param["R"][key] = int(round(param["R"][key] * 2))
+                param["R"][key] = int(round(param["R"][key] * 1.5))
         return param
 
     @staticmethod
