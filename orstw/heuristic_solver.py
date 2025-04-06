@@ -577,34 +577,35 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             for stage_id in range(self.stages_cnt)
             if self.data["R"][(order_id, stage_id)] > 1e-6
         ]
-        for stage_id in reversed(true_stages):
+
+        for stage_idx, stage_id in enumerate(reversed(true_stages)):
             order_total_processing_time = self.data["R"][(order_id, stage_id)]
             order_total_occupied_space = self.data["K"][(order_id, stage_id)]
             remaining_processing_time = self.data["R"][(order_id, stage_id)]
             startup_time = self.data["A"][(order_id, stage_id)]
             used_space = 0
-            residule_space_higher_bound = 100000000
+            residual_space_higher_bound = 100000000
             while t > 0:
                 # check if the stage have enough time and space to process the order at time = t
-                residule_time, residual_space = self._check_residual(stage_id, t)
-                residule_space_higher_bound = min(
-                    residule_space_higher_bound, residual_space
+                residual_time, residual_space = self._check_residual(stage_id, t)
+                residual_space_higher_bound = min(
+                    residual_space_higher_bound, residual_space
                 )
-                avaliable_space = residule_space_higher_bound - used_space
+                avaliable_space = residual_space_higher_bound - used_space
                 if avaliable_space < 0:
                     break
 
-                # given residule_time and residual_space
+                # given residual_time and residual_space
                 # we have the constraint that:
-                # residule_time >= startup_time + processing_time
+                # residual_time >= startup_time + processing_time
                 # residual_space >= order_total_occupied_space * (processing_time / order_total_processing_time)
                 # calculate the maximum allowed processing time
 
                 if order_total_occupied_space == 0:
-                    max_processing_time = residule_time - startup_time
+                    max_processing_time = residual_time - startup_time
                 else:
                     max_processing_time = min(
-                        residule_time - startup_time,
+                        residual_time - startup_time,
                         avaliable_space
                         * order_total_processing_time
                         / order_total_occupied_space,
@@ -615,7 +616,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 )
                 if dev:
                     print(f"### t: {t}, stage_id: {stage_id}, order_id: {order_id}")
-                    print("residual_time:", residule_time)
+                    print("residual_time:", residual_time)
                     print("residual_space:", residual_space)
                     print("avaliable_space:", avaliable_space)
                     print("max_processing_time:", max_processing_time)
@@ -643,6 +644,43 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     break
             if remaining_processing_time > 0:
                 return None
+            # check if the residual time is enough for afterward opterations
+            # e.g.
+            # order: 1 t=0  t=1 t=2
+            # stage: 1 100%
+            # stage: 2      50%  50%
+            # than at t=1, residual_space[t=0,s=2] would be higher than we expected, since the
+            # stage 1's items are not fully saturated yet.
+            time_worked_in = []
+            for key in result.keys():
+                if key[1] == stage_id and key[2] == order_id:
+                    time_worked_in.append(key[0])
+            time_worked_in = sorted(time_worked_in)
+
+            if len(time_worked_in) > 1 and stage_idx != len(true_stages) - 1:
+                # check if the previous stage is not fully saturated yet
+                if dev:
+                    print("Checking previous stage saturation")
+                processed_ratio = 0
+                pv_stage_id = list(reversed(true_stages))[stage_idx - 1]
+                for _t in time_worked_in:
+                    _, pvrs = self._check_residual(pv_stage_id, _t)
+                    processed_ratio += (
+                        result[(_t, stage_id, order_id)] / order_total_processing_time
+                    )
+                    remaining_blocking_space = (1 - processed_ratio) * self.data["K"][
+                        (order_id, pv_stage_id)
+                    ]
+                    if dev:
+                        print("at time:", _t, "stage_id:", pv_stage_id)
+                        print(
+                            f"Processed ratio: {processed_ratio}, remaining blocking space: {remaining_blocking_space}"
+                        )
+                    if remaining_blocking_space > pvrs:
+                        return None
+                    if processed_ratio >= 1:
+                        break
+
         return result
 
     def _calculate_h(self, time, stage_id, order_id, dev=False):
@@ -725,14 +763,14 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
         # calculate the residual time
 
-        residule_time = time_constraint
+        residual_time = time_constraint
 
         for i in range(self.data["n_orders"]):
             if self.x[time, stage_id, i] > 0 and self.data["R"][(i, stage_id)] > 1e-6:
-                residule_time -= self.x[time, stage_id, i]
-                residule_time -= self.data["A"][(i, stage_id)]
+                residual_time -= self.x[time, stage_id, i]
+                residual_time -= self.data["A"][(i, stage_id)]
 
-            assert residule_time >= 0, f"residual_time: {residule_time}"
+            assert residual_time >= 0, f"residual_time: {residual_time}"
             # calculate the residual space
         residual_space = space_constraint
 
@@ -751,7 +789,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
             assert residual_space >= 0, f"residual_space: {residual_space}"
 
-        return residule_time, residual_space
+        return residual_time, residual_space
 
     def _verify_solution(self):
         d = self.data

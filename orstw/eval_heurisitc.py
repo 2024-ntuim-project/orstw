@@ -24,10 +24,8 @@ def eval_main():
         columns=["case_id", "seq_id", "heurisitcV2_obj_val", "heurisitcV2_time"]
     )
 
-    for case_id in [8]:
-        for seq_id in tqdm(
-            range(each_case_repeat), desc=f"Processing case:{case_id}", file=sys.stdout
-        ):
+    for case_id in range(9):
+        for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
             start_time = time.time()
             heuristic_obj_val = solve_case_with_heurisitc_v2(case_id, seq_id)
             end_time = time.time()
