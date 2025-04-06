@@ -527,7 +527,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
         sol = Solution(self._calculate_objective_value())
         return sol
 
-    def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=False):
+    def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=True):
         for (t, stage_id, order_id), processing_time in scheduling_result.items():
             self.x[t, stage_id, order_id] = processing_time
             if dev:
@@ -567,7 +567,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             print(f"True stages for order {order_id}: {true_stages}")
         return true_stages
 
-    def _schedule_backword(self, order_id, time):
+    def _schedule_backword(self, order_id, time, dev=True):
         result = {}
         t = time
         # get true stages, some might be skipped
@@ -578,13 +578,22 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             if self.data["R"][(order_id, stage_id)] > 1e-6
         ]
         for stage_id in reversed(true_stages):
+            order_total_processing_time = self.data["R"][(order_id, stage_id)]
+            order_total_occupied_space = self.data["K"][(order_id, stage_id)]
             remaining_processing_time = self.data["R"][(order_id, stage_id)]
+            startup_time = self.data["A"][(order_id, stage_id)]
+            used_space = 0
+            residule_space_higher_bound = 100000000
             while t > 0:
                 # check if the stage have enough time and space to process the order at time = t
                 residule_time, residual_space = self._check_residual(stage_id, t)
-                startup_time = self.data["A"][(order_id, stage_id)]
-                order_total_processing_time = self.data["R"][(order_id, stage_id)]
-                order_total_occupied_space = self.data["K"][(order_id, stage_id)]
+                residule_space_higher_bound = min(
+                    residule_space_higher_bound, residual_space
+                )
+                avaliable_space = residule_space_higher_bound - used_space
+                if avaliable_space < 0:
+                    break
+                
 
                 # given residule_time and residual_space
                 # we have the constraint that:
@@ -595,10 +604,9 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 if order_total_occupied_space == 0:
                     max_processing_time = residule_time - startup_time
                 else:
-
                     max_processing_time = min(
                         residule_time - startup_time,
-                        residual_space
+                        avaliable_space
                         * order_total_processing_time
                         / order_total_occupied_space,
                     )
@@ -606,11 +614,31 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 applied_processing_time = min(
                     max_processing_time, remaining_processing_time
                 )
+                if dev:
+                    print(f"### t: {t}, stage_id: {stage_id}, order_id: {order_id}")
+                    print("residual_time:", residule_time)
+                    print("residual_space:", residual_space)
+                    print("avaliable_space:", avaliable_space)
+                    print("max_processing_time:", max_processing_time)
+                    print("applied_processing_time:", applied_processing_time)
+                    print(
+                        "occupied_space:",
+                        (
+                            applied_processing_time
+                            * order_total_occupied_space
+                            / order_total_processing_time
+                        ),
+                    )
 
                 if applied_processing_time > 0:
                     result[(t, stage_id, order_id)] = applied_processing_time
                     # update the remaining processing time
                     remaining_processing_time -= applied_processing_time
+                    used_space += (
+                        applied_processing_time
+                        * order_total_occupied_space
+                        / order_total_processing_time
+                    )
                 t -= 1
                 if remaining_processing_time <= 0:
                     break
@@ -684,7 +712,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
         return h_prev, h_next
 
-    def _check_residual(self, stage_id, time, dev=False):
+    def _check_residual(self, stage_id, time, dev=True):
         if dev:
             print("Checking residual for stage_id:", stage_id, "at time:", time)
         time_constraint = self.data["minute_per_period"]
@@ -718,7 +746,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 occupied_space = self.data["K"][(i, s)] * h
                 if dev:
                     print(
-                        f"Occupied space for order {i} at stage {s}: {occupied_space}"
+                        f"Occupied space for order {i} at stage {s}: {occupied_space} , h: {h} , K: {self.data['K'][(i, s)]}"
                     )
                 residual_space -= occupied_space
 

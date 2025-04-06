@@ -24,7 +24,7 @@ def eval_main():
         columns=["case_id", "seq_id", "heurisitcV2_obj_val", "heurisitcV2_time"]
     )
 
-    for case_id in range(9):
+    for case_id in [8]:
         for seq_id in tqdm(
             range(each_case_repeat), desc=f"Processing case:{case_id}", file=sys.stdout
         ):
