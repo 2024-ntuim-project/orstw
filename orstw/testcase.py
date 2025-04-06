@@ -563,7 +563,7 @@ class NewTestcaseV2:
     def _get_increase_setup_time():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["A"]:
-            param["A"][key] = int(round(param["A"][key] * 2))
+            param["A"][key] = int(round(param["A"][key] * 3))
         return param
 
     @staticmethod
@@ -577,5 +577,5 @@ class NewTestcaseV2:
     def _get_increase_space_usage():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["K"]:
-            param["K"][key] = int(round(param["K"][key] * 4))
+            param["K"][key] = int(round(param["K"][key] * 3))
         return param
