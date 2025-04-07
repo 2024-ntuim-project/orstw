@@ -385,7 +385,7 @@ class NewTestcaseV2:
             "delta": [0, 1, 1],  # can directly transfer to next stage is delta[s] == 0
             "machine_groups": [[0, 1], [2]],
             "H": {
-                g: random.randint(15, 20) for g in range(2)
+                g: random.randint(20, 25) for g in range(2)
             },  # Capacity of each machine group
             "K": {(i, s): random.randint(2, 5) for i in I for s in S},
             # Means how much space would it take to store i-th order at s-th station
@@ -437,7 +437,7 @@ class NewTestcaseV2:
             "delta": [0, 1],  # can directly transfer to next stage is delta[s] == 0
             "machine_groups": [[0, 1]],
             "H": {
-                g: random.randint(15, 20) for g in range(1)
+                g: random.randint(20, 25) for g in range(1)
             },  # Capacity of each machine group
             "K": {(i, s): random.randint(2, 5) for i in I for s in S},
             # Means how much space would it take to store i-th order at s-th station
@@ -496,7 +496,7 @@ class NewTestcaseV2:
             ],  # can directly transfer to next stage is delta[s] == 0
             "machine_groups": [[0, 1], [2, 3], [4]],
             "H": {
-                g: random.randint(15, 20) for g in range(3)
+                g: random.randint(20, 25) for g in range(3)
             },  # Capacity of each machine group
             "K": {(i, s): random.randint(2, 5) for i in I for s in S},
             # Means how much space would it take to store i-th order at s-th station
@@ -563,7 +563,7 @@ class NewTestcaseV2:
     def _get_increase_setup_time():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["A"]:
-            param["A"][key] = int(round(param["A"][key] * 3))
+            param["A"][key] = int(round(param["A"][key] * 2))
         return param
 
     @staticmethod
@@ -577,5 +577,5 @@ class NewTestcaseV2:
     def _get_increase_space_usage():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["K"]:
-            param["K"][key] = int(round(param["K"][key] * 3))
+            param["K"][key] = int(round(param["K"][key] * 4))
         return param
