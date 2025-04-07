@@ -7,7 +7,7 @@ from tqdm import tqdm
 import sys
 
 
-def solve_case_with_heurisitc_v2(case_id: int, seq_id: int = 0) -> float:
+def solve_case_with_heuristic_v2(case_id: int, seq_id: int = 0) -> float:
     # print(f"Processing case_id: {case_id}, seq_id: {seq_id}")
     data = NewTestcaseV2.get_sample_data(case_id, seq_id)
     heuristic_solver_obj = NewHeuristicSolverV2(data)
@@ -20,23 +20,23 @@ def solve_case_with_heurisitc_v2(case_id: int, seq_id: int = 0) -> float:
 def eval_main():
 
     each_case_repeat = 200
-    heurisitc_result_df = pd.DataFrame(
-        columns=["case_id", "seq_id", "heurisitcV2_obj_val", "heurisitcV2_time"]
+    heuristic_result_df = pd.DataFrame(
+        columns=["case_id", "seq_id", "heuristicV2_obj_val", "heuristicV2_time"]
     )
 
     for case_id in range(9):
         for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
             start_time = time.time()
-            heuristic_obj_val = solve_case_with_heurisitc_v2(case_id, seq_id)
+            heuristic_obj_val = solve_case_with_heuristic_v2(case_id, seq_id)
             end_time = time.time()
-            heurisitc_result_df.loc[len(heurisitc_result_df)] = {
+            heuristic_result_df.loc[len(heuristic_result_df)] = {
                 "case_id": case_id,
                 "seq_id": seq_id,
-                "heurisitcV2_obj_val": heuristic_obj_val,
-                "heurisitcV2_time": end_time - start_time,
+                "heuristicV2_obj_val": heuristic_obj_val,
+                "heuristicV2_time": end_time - start_time,
             }
-        heurisitc_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "heurisitc_result.csv"), index=False
+        heuristic_result_df.to_csv(
+            os.path.join(os.path.dirname(__file__), "heuristic_result.csv"), index=False
         )
 
 
