@@ -106,7 +106,7 @@ def main_v2():
 
 
 def main():
-    random.seed(30)
+    random.seed(42)
     # Solve all available test cases
     for case_id in range(3):  # 0: small, 1: medium, 2: large
         solve_case(case_id)
