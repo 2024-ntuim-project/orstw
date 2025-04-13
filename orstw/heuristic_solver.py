@@ -502,14 +502,17 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
     def __init__(self, data):
         super().__init__(data)
 
-    def solve_model(self, dev=False):
+    def solve_model(self, dev=False, sequence=None):
         # get in what order the orders should be processed
         # sorted by self.data["D"]
         # e.g. self.data["D"] = [1, 3, 2] -> process_sequence = [0, 2, 1]
 
-        process_sequence = sorted(
-            range(len(self.data["D"])), key=lambda x: self.data["D"][x]
-        )
+        if sequence is not None:
+            process_sequence = sequence
+        else:
+            process_sequence = sorted(
+                range(len(self.data["D"])), key=lambda x: self.data["D"][x]
+            )
         if dev:
             print(f"Process sequence: {process_sequence}")
 
@@ -702,21 +705,24 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
         h_prev = 0
         for t in range(time):
-            if self.x[t, stage_id, order_id] > 0:
+            if self.x[t, stage_id, order_id] > -1e-6:
                 h_prev += (
                     self.x[t, stage_id, order_id] / self.data["R"][(order_id, stage_id)]
                 )
-            if next_true_stage is not None and self.x[t, next_true_stage, order_id] > 0:
+            if (
+                next_true_stage is not None
+                and self.x[t, next_true_stage, order_id] > -1e-6
+            ):
                 h_prev -= (
                     self.x[t, next_true_stage, order_id]
                     / self.data["R"][(order_id, next_true_stage)]
                 )
             if not next_true_stage and self.c[(order_id, t)] == 1:
-                assert h_prev >= 1.0 - 1e-4, f"h_prev: {h_prev}"
+                assert h_prev >= 1.0 - 1e-6, f"h_prev: {h_prev}"
                 h_prev = 0
         # check if the h_prev is less than 0
         assert (
-            h_prev >= -1e-4 and h_prev <= 1.0
+            h_prev >= -1e-6 and h_prev <= 1.0 + 1e-6
         ), f"h_prev: {h_prev} at time {time} stage {stage_id} order {order_id}"
         # check if the h_prev is less than the capacity of the stage
 
@@ -739,11 +745,11 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             )
 
         if next_true_stage is None and self.c[(order_id, time)] == 1:
-            assert h_next >= 1.0 - 1e-4, f"h_next: {h_next}"
+            assert h_next >= 1.0 - 1e-6, f"h_next: {h_next}"
             h_next = 0
 
         assert (
-            h_next >= -1e-4 and h_next <= 1.0
+            h_next >= -1e-6 and h_next <= 1.0 + 1e-6
         ), f"h_next: {h_next} at time {time} stage {stage_id} order {order_id}"
 
         if dev:
@@ -772,7 +778,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                 residual_time -= self.x[time, stage_id, i]
                 residual_time -= self.data["A"][(i, stage_id)]
 
-            assert residual_time >= 0, f"residual_time: {residual_time}"
+            assert residual_time >= 0 - 1e-6, f"residual_time: {residual_time}"
             # calculate the residual space
         residual_space = space_constraint
 
@@ -789,7 +795,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     )
                 residual_space -= occupied_space
 
-            assert residual_space >= 0, f"residual_space: {residual_space}"
+            assert residual_space >= 0 - 1e-6, f"residual_space: {residual_space}"
 
         return residual_time, residual_space
 

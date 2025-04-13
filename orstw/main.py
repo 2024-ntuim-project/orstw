@@ -1,5 +1,5 @@
 # main.py
-from orstw.solver import NewProductionSolverV1, NewProductionSolverV2
+from orstw.solver import NewProductionSolverV2
 from orstw.testcase import NewTestcaseV1, NewTestcaseV2
 from orstw.heuristic_solver import NewHeuristicSolverV1
 import random

@@ -302,7 +302,7 @@ class NewProductionSolverV2(ProductionSolver):
         self.data = data
         self.vars = {}
 
-    def build_model(self):
+    def add_vars(self):
         d = self.data
         solver = self.solver
         # Define index sets
@@ -334,6 +334,14 @@ class NewProductionSolverV2(ProductionSolver):
                 self.c[i, t] = solver.BoolVar(f"c_{i}_{t}")
             self.p[i] = solver.NumVar(0, solver.infinity(), f"z_{i}")
             self.q[i] = solver.NumVar(0, solver.infinity(), f"w_{i}")
+
+    def add_constraints(self):
+        d = self.data
+        solver = self.solver
+        # Define index sets
+        I = range(d["n_orders"])
+        S = range(d["n_stations"])
+        T = range(d["n_periods"])
 
         # Constraints:
         # (1) Inventory flow at stations (except last station)
@@ -418,16 +426,21 @@ class NewProductionSolverV2(ProductionSolver):
                     <= d["H"][g]
                 )
 
-        # Objective:
+    def set_objective(self):
+        d = self.data
+        I = range(d["n_orders"])
 
+        # Objective:
+        objective = self.solver.Objective()
         for i in I:
-            self.solver.Objective().SetCoefficient(
-                self.p[i], d["P_penalty"][i] * d["alpha"]
-            )
-            self.solver.Objective().SetCoefficient(
-                self.q[i], d["Q_penalty"][i] * d["beta"]
-            )
-        self.solver.Objective().SetMinimization()
+            objective.SetCoefficient(self.p[i], d["P_penalty"][i] * d["alpha"])
+            objective.SetCoefficient(self.q[i], d["Q_penalty"][i] * d["beta"])
+        objective.SetMinimization()
+
+    def build_model(self):
+        self.add_vars()
+        self.add_constraints()
+        self.set_objective()
 
     def solve_model(self):
 
@@ -441,6 +454,9 @@ class NewProductionSolverV2(ProductionSolver):
             for i in I:
                 sol.values[("p", i)] = self.p[i].solution_value()
                 sol.values[("q", i)] = self.q[i].solution_value()
+                for t in T:
+                    if self.c[i, t].solution_value() > 1e-3:
+                        sol.values[("c", i, t)] = self.c[i, t].solution_value()
             for t in T:
                 for s in S:
                     for i in I:
@@ -454,3 +470,50 @@ class NewProductionSolverV2(ProductionSolver):
 
     def verify_solution(self):
         return self.solver.VerifySolution(1e-4, True)
+
+
+class NewProductionSolverV2Linear(NewProductionSolverV2):
+    def __init__(self, data):
+        self.solver = pywraplp.Solver.CreateSolver("GUROBI_LP")
+        if not self.solver:
+            raise Exception("Solver not found.")
+        self.data = data
+        self.vars = {}
+
+    def add_vars(self):
+        d = self.data
+        solver = self.solver
+        # Define index sets
+        I = range(d["n_orders"])
+        S = range(d["n_stations"])
+        T = range(d["n_periods"])
+        self.sets = {"I": I, "S": S, "T": T}
+
+        # Decision Variables:
+        self.x = {}
+        self.h_prev = {}
+        self.h_next = {}
+        self.y = {}
+        self.c = {}
+        self.p = {}
+        self.q = {}
+
+        for t in T:
+            for s in S:
+                for i in I:
+                    self.x[t, s, i] = solver.NumVar(
+                        0, solver.infinity(), f"x_{t}_{s}_{i}"
+                    )
+                    self.h_prev[t, s, i] = solver.NumVar(0, 5.0, f"h_prev_{t}_{s}_{i}")
+                    self.h_next[t, s, i] = solver.NumVar(0, 5.0, f"h_next_{t}_{s}_{i}")
+                    self.y[t, s, i] = solver.NumVar(0, 1.0, f"y_{t}_{s}_{i}")
+        for i in I:
+            for t in T:
+                self.c[i, t] = solver.NumVar(0, 1.0, f"c_{i}_{t}")
+            self.p[i] = solver.NumVar(0, solver.infinity(), f"z_{i}")
+            self.q[i] = solver.NumVar(0, solver.infinity(), f"w_{i}")
+
+    def build_model(self):
+        self.add_vars()
+        self.add_constraints()
+        self.set_objective()
