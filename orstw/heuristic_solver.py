@@ -529,7 +529,25 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     break
             if not scheduled:
                 raise Exception(f"Order {order_id} cannot be scheduled")
+        self._verify_solution()
         sol = Solution(self._calculate_objective_value())
+
+        I = self.sets["I"]
+        S = self.sets["S"]
+        T = self.sets["T"]
+
+        for i in I:
+            sol.values[("p", i)] = self.p[i]
+            sol.values[("q", i)] = self.q[i]
+            for t in T:
+                if self.c[i, t] > 1e-3:
+                    sol.values[("c", i, t)] = self.c[i, t]
+        for t in T:
+            for s in S:
+                for i in I:
+                    if self.x[t, s, i] > 1e-3:
+                        sol.values[("x", t, s, i)] = self.x[t, s, i]
+
         return sol
 
     def _apply_scheduling_result(self, order_id, time, scheduling_result, dev=False):

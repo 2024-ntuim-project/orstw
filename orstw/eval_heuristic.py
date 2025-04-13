@@ -16,7 +16,6 @@ def solve_case_with_simple_heuristic(case_id: int, seq_id: int = 0) -> float:
     heuristic_solver_obj = NewHeuristicSolverV2(data)
     heuristic_solver_obj.build_model()
     heuristic_solution = heuristic_solver_obj.solve_model()
-    assert heuristic_solver_obj.verify_solution()
     return heuristic_solution.objective_value
 
 
@@ -29,7 +28,6 @@ def solve_case_with_simulated_annealing(
     heuristic_solver_obj = NewHeuristicSolverV2(data)
     heuristic_solver_obj.build_model()
     heuristic_solution = heuristic_solver_obj.solve_model(sequence=state)
-    assert heuristic_solver_obj.verify_solution()
     energy = heuristic_solution.objective_value
 
     for k in range(kmax):
@@ -46,7 +44,6 @@ def solve_case_with_simulated_annealing(
         heuristic_solver_obj = NewHeuristicSolverV2(data)
         heuristic_solver_obj.build_model()
         heuristic_solution = heuristic_solver_obj.solve_model(sequence=new_state)
-        assert heuristic_solver_obj.verify_solution()
         new_energy = heuristic_solution.objective_value
 
         # Calculate the energy difference
@@ -86,7 +83,6 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
     heuristic_solver_obj = NewHeuristicSolverV2(data)
     heuristic_solver_obj.build_model()
     heuristic_solution = heuristic_solver_obj.solve_model(sequence=lp_sequence)
-    assert heuristic_solver_obj.verify_solution()
     return heuristic_solution.objective_value
 
 
