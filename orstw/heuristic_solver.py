@@ -518,15 +518,23 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
 
         for order_id in process_sequence:
             scheduled = False
-            for t in range(
-                int(round(self.data["D"][order_id] / self.data["minute_per_period"])),
-                self.data["n_periods"],
-            ):
-                scheduling_result = self._schedule_backword(order_id, t)
-                if scheduling_result is not None:
-                    self._apply_scheduling_result(order_id, t, scheduling_result)
-                    scheduled = True
-                    break
+            late_penalty = self.data["Q_penalty"][order_id]
+            early_penalty = self.data["P_penalty"][order_id]
+            direction = 1 if late_penalty < early_penalty else -1
+            step = 1
+            t = int(round(self.data["D"][order_id] / self.data["minute_per_period"]))
+            while t < self.period_cnt:
+                if dev:
+                    print(f"Trying to schedule order {order_id} at time {t}")
+                if t >= 0:
+                    scheduling_result = self._schedule_backword(order_id, t)
+                    if scheduling_result is not None:
+                        self._apply_scheduling_result(order_id, t, scheduling_result)
+                        scheduled = True
+                        break
+                t += step * direction
+                step += 1
+                direction *= -1
             if not scheduled:
                 raise Exception(f"Order {order_id} cannot be scheduled")
         self._verify_solution()
