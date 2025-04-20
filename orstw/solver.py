@@ -504,8 +504,8 @@ class NewProductionSolverV2Linear(NewProductionSolverV2):
                     self.x[t, s, i] = solver.NumVar(
                         0, solver.infinity(), f"x_{t}_{s}_{i}"
                     )
-                    self.h_prev[t, s, i] = solver.NumVar(0, 5.0, f"h_prev_{t}_{s}_{i}")
-                    self.h_next[t, s, i] = solver.NumVar(0, 5.0, f"h_next_{t}_{s}_{i}")
+                    self.h_prev[t, s, i] = solver.NumVar(0, 1.0, f"h_prev_{t}_{s}_{i}")
+                    self.h_next[t, s, i] = solver.NumVar(0, 1.0, f"h_next_{t}_{s}_{i}")
                     self.y[t, s, i] = solver.NumVar(0, 1.0, f"y_{t}_{s}_{i}")
         for i in I:
             for t in T:

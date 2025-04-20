@@ -569,21 +569,27 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             print(f"Order {order_id} delivered at time {time}")
         self.c[order_id, time] = 1
 
-    def _calculate_objective_value(self):
+    def _calculate_objective_value(self, dev=True):
         objective_value = 0
         for i in range(self.orders_cnt):
             delivery_time = (
                 sum(t * self.c[(i, t)] for t in range(self.period_cnt))
                 * self.data["minute_per_period"]
             )
+            if dev:
+                print(f"Order {i} delivery time: {delivery_time}")
             if delivery_time >= self.data["D"][i]:
-                objective_value += (
+                diff_val = (
                     abs(delivery_time - self.data["D"][i]) * self.data["Q_penalty"][i]
                 )
+
             else:
-                objective_value += (
+                diff_val = (
                     abs(delivery_time - self.data["D"][i]) * self.data["P_penalty"][i]
                 )
+            objective_value += diff_val
+            if dev:
+                print(f"Order {i} penalty: {diff_val}")
         return objective_value
 
     def _get_true_stages(self, order_id, dev=False):
