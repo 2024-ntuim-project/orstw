@@ -452,28 +452,25 @@ class NewProductionSolverV2(ProductionSolver):
         self.solver.SetNumThreads(1)
 
         status = self.solver.Solve()
-        if status == pywraplp.Solver.OPTIMAL:
-            sol = Solution(self.solver.Objective().Value())
-            I = self.sets["I"]
-            S = self.sets["S"]
-            T = self.sets["T"]
+        sol = Solution(self.solver.Objective().Value())
+        if status != pywraplp.Solver.OPTIMAL:
+            sol.optimal = False
+        I = self.sets["I"]
+        S = self.sets["S"]
+        T = self.sets["T"]
 
-            for i in I:
-                sol.values[("p", i)] = self.p[i].solution_value()
-                sol.values[("q", i)] = self.q[i].solution_value()
-                for t in T:
-                    if self.c[i, t].solution_value() > 1e-3:
-                        sol.values[("c", i, t)] = self.c[i, t].solution_value()
+        for i in I:
+            sol.values[("p", i)] = self.p[i].solution_value()
+            sol.values[("q", i)] = self.q[i].solution_value()
             for t in T:
-                for s in S:
-                    for i in I:
-                        if self.x[t, s, i].solution_value() > 1e-3:
-                            sol.values[("x", t, s, i)] = self.x[
-                                t, s, i
-                            ].solution_value()
-            return sol
-        else:
-            return None
+                if self.c[i, t].solution_value() > 1e-3:
+                    sol.values[("c", i, t)] = self.c[i, t].solution_value()
+        for t in T:
+            for s in S:
+                for i in I:
+                    if self.x[t, s, i].solution_value() > 1e-3:
+                        sol.values[("x", t, s, i)] = self.x[t, s, i].solution_value()
+        return sol
 
     def verify_solution(self):
         return self.solver.VerifySolution(1e-4, True)

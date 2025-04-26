@@ -73,6 +73,10 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
     mip_solver_obj = NewProductionSolverV2(data)
     mip_solver_obj.build_model()
     mip_exact_solution = mip_solver_obj.solve_model()
+    if not mip_exact_solution.optimal:
+        logging.warning(
+            f"Case {case_id} seq {seq_id}: MIP solver did not find an optimal solution in time."
+        )
     assert mip_solver_obj.verify_solution()
     return mip_exact_solution.objective_value
 

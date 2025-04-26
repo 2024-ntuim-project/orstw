@@ -3,6 +3,7 @@ class Solution:
     def __init__(self, objective_value: float):
         self.objective_value = objective_value
         self.values = {}  # dict to store variable values
+        self.optimal = True  # flag to indicate if the solution is optimal
 
     def display(self):
         print("Optimal objective value =", self.objective_value)
