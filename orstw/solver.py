@@ -355,6 +355,11 @@ class NewProductionSolverV2(ProductionSolver):
                         - (self.x[t, s + 1, i] / d["R"][(i, s + 1)])
                     )
 
+        # (1.1) Exact amount of work put into
+        for s in S:
+            for i in I:
+                solver.Add(sum([self.x[t, s, i] for t in T]) == d["R"][(i, s)])
+
         # (2) Inventory flow at the last station
         for t in T:
             for i in I:
@@ -443,6 +448,8 @@ class NewProductionSolverV2(ProductionSolver):
         self.set_objective()
 
     def solve_model(self):
+        self.solver.set_time_limit(60 * 60 * 1000)  # 1 hour time limit
+        self.solver.SetNumThreads(1)
 
         status = self.solver.Solve()
         if status == pywraplp.Solver.OPTIMAL:

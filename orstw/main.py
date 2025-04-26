@@ -87,6 +87,9 @@ def main_v2():
 
     # Solve all available test cases
     for case_id in range(9):
+        if case_id == 1 or case_id == 2:
+            # Skip case 1 and 2
+            continue
         for seq_id in tqdm(
             range(each_case_repeat), desc=f"Processing case:{case_id}", file=sys.stdout
         ):

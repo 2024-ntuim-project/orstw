@@ -354,7 +354,7 @@ class NewTestcaseV2:
 
     @staticmethod
     def _get_baseline_case():
-        n_orders = 15
+        n_orders = 30
         n_stations = 3
         n_periods = 60
         minute_per_period = 480
@@ -372,7 +372,7 @@ class NewTestcaseV2:
                 (i, s): random.randint(120, 180) for i in I for s in S
             },  # Means how much time would it need to complete i-th order at s-th station in minutes
             "A": {
-                (i, s): random.randint(30, 60) for i in I for s in S
+                (i, s): random.randint(10, 30) for i in I for s in S
             },  # Means the step up time in minutes for i-th order at s-th station
             "alpha": 1.0,  # Weight for early delivery penalty
             "beta": 1.0,  # Weight for late delivery penalty
@@ -389,7 +389,7 @@ class NewTestcaseV2:
             },  # Capacity of each machine group
             "K": {(i, s): random.randint(2, 5) for i in I for s in S},
             # Means how much space would it take to store i-th order at s-th station
-            "M_val": 20000000.0,  # Big M value for binary indicator
+            "M_val": minute_per_period,  # Big M value for binary indicator
         }
 
         # Technical constraints
@@ -406,6 +406,7 @@ class NewTestcaseV2:
         return param
 
     def _get_decrease_station_count():
+        raise NotImplementedError("Decrease station count not implemented yet.")
         n_orders = 15
         n_stations = 2
         n_periods = 60
@@ -459,6 +460,7 @@ class NewTestcaseV2:
 
     @staticmethod
     def _get_increase_station_count():
+        raise NotImplementedError("Increase station count not implemented yet.")
         n_orders = 15
         n_stations = 5
         n_periods = 60
