@@ -9,3 +9,11 @@ class Solution:
         print("Optimal objective value =", self.objective_value)
         for key, val in self.values.items():
             print(f"{key} = {val}")
+    
+
+    def to_dict(self):
+        return {
+            "objective_value": self.objective_value,
+            "values": self.values,
+            "optimal": self.optimal,
+        }
