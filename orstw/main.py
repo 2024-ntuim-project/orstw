@@ -9,7 +9,7 @@ from tqdm import tqdm
 import os
 import logging
 import sys
-import json
+import pickle
 
 logging.basicConfig()
 logging.getLogger().setLevel(logging.CRITICAL)
@@ -78,11 +78,19 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
         logging.warning(
             f"Case {case_id} seq {seq_id}: MIP solver did not find an optimal solution in time."
         )
-    with open(
-        os.path.join(os.path.dirname(__file__), "tmp" , "testcase_{}_{}-solution.json"), "w"
-        ) as f:
-        json.dump(mip_exact_solution.to_dict(), f, indent=4)
-        
+
+    save_file_path = os.path.join(
+        os.path.dirname(__file__),
+        "tmp",
+        f"testcase_{case_id}_{seq_id}-mip_solution.pkl",
+    )
+
+    if not os.path.exists(os.path.dirname(save_file_path)):
+        os.makedirs(os.path.dirname(save_file_path))
+
+    with open(save_file_path, "wb") as f:
+        pickle.dump(mip_exact_solution, f)
+
     assert mip_solver_obj.verify_solution()
     return mip_exact_solution.objective_value
 
