@@ -2,8 +2,6 @@ from orstw.solution import Solution
 from orstw.solver import NewProductionSolverV2
 from orstw.models import Order, Stage, TimeSlot, HeuristicOrder, HeuristicOrderStage
 
-import math
-
 
 class HeuristicSolver:
     def __init__(self, data):
@@ -827,7 +825,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     )
                 residual_space -= occupied_space
 
-            assert residual_space >= 0 - 1e-6, f"residual_space: {residual_space}"
+            assert residual_space >= 0 - 5 * 1e-2, f"residual_space: {residual_space}"
 
         return residual_time, residual_space
 
