@@ -622,7 +622,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             startup_time = self.data["A"][(order_id, stage_id)]
             used_space = 0
             residual_space_higher_bound = 100000000
-            while t > 0:
+            while t >= 0:
                 # check if the stage have enough time and space to process the order at time = t
                 residual_time, residual_space = self._check_residual(stage_id, t)
                 residual_space_higher_bound = min(
