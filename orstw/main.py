@@ -82,7 +82,7 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
     save_file_path = os.path.join(
         os.path.dirname(__file__),
         "tmp",
-        f"testcase_{case_id}_{seq_id}-mip_solution.pkl",
+        f"testcase_{case_id}_{seq_id}-mip_multithread_solution.pkl",
     )
 
     if not os.path.exists(os.path.dirname(save_file_path)):
@@ -122,7 +122,7 @@ def main_v2():
             }
 
         mip_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "mip_result.csv"), index=False
+            os.path.join(os.path.dirname(__file__), "mip_multithread_result.csv"), index=False
         )
 
 

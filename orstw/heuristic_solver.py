@@ -569,7 +569,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             print(f"Order {order_id} delivered at time {time}")
         self.c[order_id, time] = 1
 
-    def _calculate_objective_value(self, dev=True):
+    def _calculate_objective_value(self, dev=False):
         objective_value = 0
         for i in range(self.orders_cnt):
             delivery_time = (

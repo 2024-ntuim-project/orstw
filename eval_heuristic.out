@@ -1,0 +1,170 @@
+nohup: ignoring input
+Processing case:0:   0%|          | 0/200 [00:00<?, ?it/s]WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1745754929.398789 4179611 environment.cc:440] Found the Gurobi library in '/home/namwoam/gurobi1103/linux64/lib/libgurobi110.so.
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   0%|          | 1/200 [00:12<40:58, 12.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   1%|          | 2/200 [00:23<37:29, 11.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   2%|▏         | 3/200 [00:35<38:26, 11.71s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   2%|▏         | 4/200 [00:46<38:21, 11.74s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   2%|▎         | 5/200 [00:57<36:56, 11.36s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   3%|▎         | 6/200 [01:07<35:20, 10.93s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   4%|▎         | 7/200 [01:18<35:03, 10.90s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   4%|▍         | 8/200 [01:29<35:05, 10.97s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   4%|▍         | 9/200 [01:41<35:39, 11.20s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   5%|▌         | 10/200 [01:54<37:17, 11.77s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   6%|▌         | 11/200 [02:07<38:42, 12.29s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   6%|▌         | 12/200 [02:20<38:45, 12.37s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   6%|▋         | 13/200 [02:36<42:16, 13.56s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   7%|▋         | 14/200 [02:48<40:16, 12.99s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   8%|▊         | 15/200 [03:00<38:58, 12.64s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   8%|▊         | 16/200 [03:11<37:28, 12.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   8%|▊         | 17/200 [03:21<35:40, 11.69s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:   9%|▉         | 18/200 [03:32<34:35, 11.40s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  10%|▉         | 19/200 [03:44<35:01, 11.61s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  10%|█         | 20/200 [03:55<34:22, 11.46s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  10%|█         | 21/200 [04:10<37:06, 12.44s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  11%|█         | 22/200 [04:21<35:04, 11.82s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  12%|█▏        | 23/200 [04:36<37:43, 12.79s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  12%|█▏        | 24/200 [04:47<36:16, 12.37s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  12%|█▎        | 25/200 [04:58<34:55, 11.98s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  13%|█▎        | 26/200 [05:10<35:03, 12.09s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  14%|█▎        | 27/200 [05:21<33:13, 11.52s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  14%|█▍        | 28/200 [05:31<32:10, 11.22s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  14%|█▍        | 29/200 [05:44<33:11, 11.65s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  15%|█▌        | 30/200 [05:58<35:22, 12.48s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  16%|█▌        | 31/200 [06:10<34:12, 12.15s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  16%|█▌        | 32/200 [06:23<35:10, 12.56s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  16%|█▋        | 33/200 [06:35<34:43, 12.48s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  17%|█▋        | 34/200 [06:51<36:47, 13.30s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  18%|█▊        | 35/200 [07:05<37:36, 13.68s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  18%|█▊        | 36/200 [07:18<36:41, 13.42s/it]Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Set parameter Username
+Academic license - for non-commercial use only - expires 2026-04-04
+Processing case:0:  18%|█▊        | 37/200 [07:32<36:56, 13.60s/it]Processing case:0:  18%|█▊        | 37/200 [07:35<33:24, 12.30s/it]
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/namwoam/orstw/orstw/eval_heuristic.py", line 142, in <module>
+    eval_main()
+  File "/home/namwoam/orstw/orstw/eval_heuristic.py", line 113, in eval_main
+    simulated_annealing_obj_val = solve_case_with_simulated_annealing(
+  File "/home/namwoam/orstw/orstw/eval_heuristic.py", line 46, in solve_case_with_simulated_annealing
+    heuristic_solution = heuristic_solver_obj.solve_model(sequence=new_state)
+  File "/home/namwoam/orstw/orstw/heuristic_solver.py", line 530, in solve_model
+    scheduling_result = self._schedule_backword(order_id, t)
+  File "/home/namwoam/orstw/orstw/heuristic_solver.py", line 704, in _schedule_backword
+    _, pvrs = self._check_residual(pv_stage_id, _t)
+  File "/home/namwoam/orstw/orstw/heuristic_solver.py", line 830, in _check_residual
+    assert residual_space >= 0 - 1e-6, f"residual_space: {residual_space}"
+AssertionError: residual_space: -0.034565036905616076
