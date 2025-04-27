@@ -354,7 +354,7 @@ class NewTestcaseV2:
 
     @staticmethod
     def _get_baseline_case():
-        n_orders = 30
+        n_orders = 25
         n_stations = 3
         n_periods = 60
         minute_per_period = 480

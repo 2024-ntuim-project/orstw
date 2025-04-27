@@ -449,7 +449,7 @@ class NewProductionSolverV2(ProductionSolver):
 
     def solve_model(self):
         self.solver.set_time_limit(60 * 60 * 1000)  # 1 hour time limit
-        # self.solver.SetSolverSpecificParametersAsString('Threads 4') # 4 Threads
+        self.solver.SetSolverSpecificParametersAsString('Threads 1')
 
         status = self.solver.Solve()
         sol = Solution(self.solver.Objective().Value())
