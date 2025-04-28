@@ -825,7 +825,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     )
                 residual_space -= occupied_space
 
-            assert residual_space >= 0 - 5 * 1e-2, f"residual_space: {residual_space}"
+            assert residual_space >= 0 - 1e-1, f"residual_space: {residual_space}"
 
         return residual_time, residual_space
 

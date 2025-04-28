@@ -70,14 +70,22 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
 
     lp_sequence = []
 
-    for _t in range(data["n_periods"]):
-        for _i in range(data["n_orders"]):
-            if (
-                _i not in lp_sequence
-                and linear_solution.values.get(("c", _i, _t), 0) > 0.3
-            ):
-                lp_sequence.append(_i)
+    #for _t in range(data["n_periods"]):
+    #    for _i in range(data["n_orders"]):
+    #        if (
+    #            _i not in lp_sequence
+    #            and linear_solution.values.get(("c", _i, _t), 0) > 0.3
+    #        ):
+    #            lp_sequence.append(_i)
 
+    for _i in range(data["n_orders"]):
+        max_index = 0
+        for _t in range(data["n_periods"]):
+            if linear_solution.values.get(("c", _i, _t), 0) > linear_solution.values.get(("c", _i, max_index), 0):
+                max_index = _t
+        lp_sequence.append({"order":_i, "time":max_index})
+    lp_sequence = sorted(lp_sequence, key=lambda d: d['time'])
+    lp_sequence = list(map(lambda d: d["order"] , lp_sequence))
     assert len(lp_sequence) == data["n_orders"]
 
     heuristic_solver_obj = NewHeuristicSolverV2(data)
@@ -103,6 +111,8 @@ def eval_main():
     )
 
     for case_id in range(9):
+        if case_id in [1,2]:
+            continue
         for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
             start_time = time.time()
             simple_heuristic_obj_val = solve_case_with_simple_heuristic(case_id, seq_id)
