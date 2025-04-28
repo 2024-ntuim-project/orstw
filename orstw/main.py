@@ -104,7 +104,7 @@ def main_v2():
     each_case_repeat = 200
 
     # Solve all available test cases
-    for case_id in range(9):
+    for case_id in range(4,9):
         if case_id == 1 or case_id == 2:
             # Skip case 1 and 2
             continue
