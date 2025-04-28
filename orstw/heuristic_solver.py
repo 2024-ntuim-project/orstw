@@ -567,6 +567,22 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
             print(f"Order {order_id} delivered at time {time}")
         self.c[order_id, time] = 1
 
+        if dev:
+            print("Checking residual after applying scheduling result")
+            for t in range(self.period_cnt):
+                for s in range(self.stages_cnt):
+                    _t, _s = self._check_residual(s, t)
+                    print(
+                        "Residual time:",
+                        _t,
+                        "Residual space:",
+                        _s,
+                        "at time:",
+                        t,
+                        "stage:",
+                        s,
+                    )
+
     def _calculate_objective_value(self, dev=False):
         objective_value = 0
         for i in range(self.orders_cnt):
@@ -698,11 +714,15 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     print("Checking previous stage saturation")
                 processed_ratio = 0
                 pv_stage_id = list(reversed(true_stages))[stage_idx - 1]
-                for _t in time_worked_in:
+                first_time_worked_in = time_worked_in[0]
+                last_time_worked_in = time_worked_in[-1]
+                for _t in range(first_time_worked_in, last_time_worked_in + 1):
                     _, pvrs = self._check_residual(pv_stage_id, _t)
-                    processed_ratio += (
-                        result[(_t, stage_id, order_id)] / order_total_processing_time
-                    )
+                    if (_t, stage_id, order_id) in result:
+                        processed_ratio += (
+                            result[(_t, stage_id, order_id)]
+                            / order_total_processing_time
+                        )
                     remaining_blocking_space = (1 - processed_ratio) * self.data["K"][
                         (order_id, pv_stage_id)
                     ]
@@ -825,7 +845,7 @@ class NewHeuristicSolverV2(NewHeuristicSolverV1):
                     )
                 residual_space -= occupied_space
 
-            assert residual_space >= 0 - 1e-1, f"residual_space: {residual_space}"
+            assert residual_space >= 0 - 1e-6, f"residual_space: {residual_space}"
 
         return residual_time, residual_space
 
