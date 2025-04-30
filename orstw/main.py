@@ -69,7 +69,7 @@ def solve_case(case_id):
         print("The heuristic solution violates some constraints.")
 
 
-def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
+def solve_case_v2(case_id: int, seq_id: int = 0) -> tuple[float, float]:
     data = NewTestcaseV2.get_sample_data(case_id, seq_id)
     mip_solver_obj = NewProductionSolverV2(data)
     mip_solver_obj.build_model()
@@ -82,7 +82,7 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
     save_file_path = os.path.join(
         os.path.dirname(__file__),
         "tmp",
-        f"testcase_{case_id}_{seq_id}-mip_multithread_solution.pkl",
+        f"testcase_{case_id}_{seq_id}-mip_solution.pkl",
     )
 
     if not os.path.exists(os.path.dirname(save_file_path)):
@@ -92,7 +92,7 @@ def solve_case_v2(case_id: int, seq_id: int = 0) -> float:
         pickle.dump(mip_exact_solution, f)
 
     assert mip_solver_obj.verify_solution()
-    return mip_exact_solution.objective_value
+    return mip_exact_solution.objective_value, mip_exact_solution.lower_bound
 
 
 def main_v2():
@@ -104,7 +104,7 @@ def main_v2():
     each_case_repeat = 200
 
     # Solve all available test cases
-    for case_id in range(4,9):
+    for case_id in range(4, 9):
         if case_id == 1 or case_id == 2:
             # Skip case 1 and 2
             continue
@@ -122,7 +122,49 @@ def main_v2():
             }
 
         mip_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "mip_multithread_result.csv"), index=False
+            os.path.join(os.path.dirname(__file__), "mip_multithread_result.csv"),
+            index=False,
+        )
+
+
+def batch_main_v2():
+    random.seed(30)
+    mip_result_df = pd.DataFrame(
+        columns=["case_id", "seq_id", "mip_obj_val", "mip_time", "mip_lower_bound"]
+    )
+
+    each_case_repeat = 200
+    batch_size = 10
+    batch_cnt = int(each_case_repeat / batch_size)
+
+    # Solve all available test cases
+    for batch in range(batch_cnt):
+        for case_id in range(9):
+            if case_id == 1 or case_id == 2:
+                # Skip case 1 and 2
+                continue
+            for seq_id in tqdm(
+                range(batch * batch_size, (batch + 1) * batch_size),
+                desc=f"Processing case:{case_id}",
+                file=sys.stdout,
+            ):
+                start_time = time.time()
+                (
+                    mip_obj_val,
+                    mip_lower_bound,
+                ) = solve_case_v2(case_id, seq_id)
+                end_time = time.time()
+                mip_result_df.loc[len(mip_result_df)] = {
+                    "case_id": case_id,
+                    "seq_id": seq_id,
+                    "mip_obj_val": mip_obj_val,
+                    "mip_time": end_time - start_time,
+                    "mip_lower_bound": mip_lower_bound,
+                }
+
+        mip_result_df.to_csv(
+            os.path.join(os.path.dirname(__file__), "mip_multithread_result.csv"),
+            index=False,
         )
 
 
@@ -134,4 +176,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main_v2()
+    batch_main_v2()

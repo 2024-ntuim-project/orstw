@@ -447,14 +447,15 @@ class NewProductionSolverV2(ProductionSolver):
         self.add_constraints()
         self.set_objective()
 
-    def solve_model(self):
-        self.solver.set_time_limit(60 * 60 * 1000)  # 1 hour time limit
-        # self.solver.SetSolverSpecificParametersAsString('Threads 1')
+    def solve_model(self, time_limit: int = 3600, thread_cnt: int = 1):
+        self.solver.set_time_limit(time_limit * 1000)  # 1 hour time limit
+        self.solver.SetSolverSpecificParametersAsString(f"Threads {thread_cnt}")
 
         status = self.solver.Solve()
         sol = Solution(self.solver.Objective().Value())
         if status != pywraplp.Solver.OPTIMAL:
             sol.optimal = False
+        sol.lower_bound = self.solver.Objective().BestBound()
         I = self.sets["I"]
         S = self.sets["S"]
         T = self.sets["T"]
