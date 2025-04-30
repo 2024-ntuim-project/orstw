@@ -134,7 +134,7 @@ def batch_main_v2():
     )
 
     each_case_repeat = 200
-    batch_size = 10
+    batch_size = 5
     batch_cnt = int(each_case_repeat / batch_size)
 
     # Solve all available test cases
