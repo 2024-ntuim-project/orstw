@@ -341,6 +341,22 @@ class NewTestcaseV2:
             param = NewTestcaseV2._get_decrease_space_usage()
         elif case_id == 8:
             param = NewTestcaseV2._get_increase_space_usage()
+        elif case_id == 9:
+            param = NewTestcaseV2._get_baseline_case(n_orders=5)
+        elif case_id == 10:
+            param = NewTestcaseV2._get_baseline_case(n_orders=10)
+        elif case_id == 11:
+            param = NewTestcaseV2._get_baseline_case(n_orders=15)
+        elif case_id == 12:
+            param = NewTestcaseV2._get_baseline_case(n_orders=20)
+        elif case_id == 13:
+            param = NewTestcaseV2._get_baseline_case(n_orders=25)
+        elif case_id == 14:
+            param = NewTestcaseV2._get_baseline_case(n_orders=30)
+        elif case_id == 15:
+            param = NewTestcaseV2._get_baseline_case(n_orders=35)
+        elif case_id == 16:
+            param = NewTestcaseV2._get_baseline_case(n_orders=40)
         else:
             raise ValueError(f"Unknown case_id: {case_id}")
 
@@ -353,8 +369,7 @@ class NewTestcaseV2:
         return param
 
     @staticmethod
-    def _get_baseline_case():
-        n_orders = 25
+    def _get_baseline_case(n_orders: int = 25):
         n_stations = 3
         n_periods = 60
         minute_per_period = 480

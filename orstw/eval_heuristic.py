@@ -70,7 +70,7 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
 
     lp_sequence = []
 
-    #for _t in range(data["n_periods"]):
+    # for _t in range(data["n_periods"]):
     #    for _i in range(data["n_orders"]):
     #        if (
     #            _i not in lp_sequence
@@ -81,11 +81,13 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
     for _i in range(data["n_orders"]):
         max_index = 0
         for _t in range(data["n_periods"]):
-            if linear_solution.values.get(("c", _i, _t), 0) > linear_solution.values.get(("c", _i, max_index), 0):
+            if linear_solution.values.get(
+                ("c", _i, _t), 0
+            ) > linear_solution.values.get(("c", _i, max_index), 0):
                 max_index = _t
-        lp_sequence.append({"order":_i, "time":max_index})
-    lp_sequence = sorted(lp_sequence, key=lambda d: d['time'])
-    lp_sequence = list(map(lambda d: d["order"] , lp_sequence))
+        lp_sequence.append({"order": _i, "time": max_index})
+    lp_sequence = sorted(lp_sequence, key=lambda d: d["time"])
+    lp_sequence = list(map(lambda d: d["order"], lp_sequence))
     assert len(lp_sequence) == data["n_orders"]
 
     heuristic_solver_obj = NewHeuristicSolverV2(data)
@@ -96,7 +98,7 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
 
 def eval_main():
     random.seed(42)
-    each_case_repeat = 200
+    each_case_repeat = 50
     heuristic_result_df = pd.DataFrame(
         columns=[
             "case_id",
@@ -110,8 +112,8 @@ def eval_main():
         ]
     )
 
-    for case_id in range(9):
-        if case_id in [1,2]:
+    for case_id in range(9, 17):
+        if case_id in [1, 2]:
             continue
         for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
             start_time = time.time()
