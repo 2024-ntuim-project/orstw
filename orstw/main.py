@@ -133,13 +133,13 @@ def batch_main_v2():
         columns=["case_id", "seq_id", "mip_obj_val", "mip_time", "mip_lower_bound"]
     )
 
-    each_case_repeat = 200
+    each_case_repeat = 50
     batch_size = 5
     batch_cnt = int(each_case_repeat / batch_size)
 
     # Solve all available test cases
     for batch in range(batch_cnt):
-        for case_id in range(9):
+        for case_id in range(9, 17):
             if case_id == 1 or case_id == 2:
                 # Skip case 1 and 2
                 continue
@@ -163,7 +163,7 @@ def batch_main_v2():
                 }
 
         mip_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "mip_multithread_result.csv"),
+            os.path.join(os.path.dirname(__file__), "mip_times_result.csv"),
             index=False,
         )
 
