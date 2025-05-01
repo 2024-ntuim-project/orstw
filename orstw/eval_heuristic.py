@@ -145,7 +145,7 @@ def eval_main():
             }
 
         heuristic_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "heuristic_result.csv"), index=False
+            os.path.join(os.path.dirname(__file__), "heuristic_times_result.csv"), index=False
         )
 
 
