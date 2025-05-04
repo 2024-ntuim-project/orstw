@@ -139,7 +139,7 @@ def batch_main_v2():
 
     # Solve all available test cases
     for batch in range(batch_cnt):
-        for case_id in range(9, 17):
+        for case_id in [8]:
             if case_id == 1 or case_id == 2:
                 # Skip case 1 and 2
                 continue
