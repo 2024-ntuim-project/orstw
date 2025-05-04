@@ -594,5 +594,5 @@ class NewTestcaseV2:
     def _get_increase_space_usage():
         param = NewTestcaseV2._get_baseline_case()
         for key in param["K"]:
-            param["K"][key] = int(round(param["K"][key] * 4))
+            param["K"][key] = int(round(param["K"][key] * 2))
         return param

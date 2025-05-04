@@ -112,7 +112,7 @@ def eval_main():
         ]
     )
 
-    for case_id in range(9, 17):
+    for case_id in [8]:
         if case_id in [1, 2]:
             continue
         for seq_id in tqdm(range(each_case_repeat), desc=f"Processing case:{case_id}"):
