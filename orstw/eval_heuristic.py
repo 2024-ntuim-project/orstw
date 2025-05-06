@@ -20,7 +20,7 @@ def solve_case_with_simple_heuristic(case_id: int, seq_id: int = 0) -> float:
 
 
 def solve_case_with_simulated_annealing(
-    case_id: int, seq_id: int = 0, kmax=100
+    case_id: int, seq_id: int = 0, kmax=100, return_solution=False
 ) -> float:
     # print(f"Processing case_id: {case_id}, seq_id: {seq_id}")
     data = NewTestcaseV2.get_sample_data(case_id, seq_id)
@@ -29,6 +29,7 @@ def solve_case_with_simulated_annealing(
     heuristic_solver_obj.build_model()
     heuristic_solution = heuristic_solver_obj.solve_model(sequence=state)
     energy = heuristic_solution.objective_value
+    best_solution = heuristic_solution
 
     for k in range(kmax):
         # calculate temperture
@@ -52,15 +53,22 @@ def solve_case_with_simulated_annealing(
         if delta_energy < 0:
             state = new_state
             energy = new_energy
+            if new_energy < best_solution.objective_value:
+                best_solution = heuristic_solution
         else:
             prob = math.exp(-delta_energy / temp)
             if random.random() < prob:
                 state = new_state
                 energy = new_energy
-    return energy
+    if return_solution:
+        return energy, best_solution
+    else:
+        return energy
 
 
-def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
+def solve_case_with_lp_sort(
+    case_id: int, seq_id: int = 0, return_solution=False
+) -> float:
     # print(f"Processing case_id: {case_id}, seq_id: {seq_id}")
     data = NewTestcaseV2.get_sample_data(case_id, seq_id)
     linear_solver_obj = NewProductionSolverV2Linear(data)
@@ -93,7 +101,10 @@ def solve_case_with_lp_sort(case_id: int, seq_id: int = 0) -> float:
     heuristic_solver_obj = NewHeuristicSolverV2(data)
     heuristic_solver_obj.build_model()
     heuristic_solution = heuristic_solver_obj.solve_model(sequence=lp_sequence)
-    return heuristic_solution.objective_value
+    if return_solution:
+        return heuristic_solution.objective_value, heuristic_solution
+    else:
+        return heuristic_solution.objective_value
 
 
 def eval_main():
@@ -145,7 +156,8 @@ def eval_main():
             }
 
         heuristic_result_df.to_csv(
-            os.path.join(os.path.dirname(__file__), "heuristic_times_result.csv"), index=False
+            os.path.join(os.path.dirname(__file__), "heuristic_times_result.csv"),
+            index=False,
         )
 
 

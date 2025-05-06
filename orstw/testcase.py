@@ -2,6 +2,7 @@ import random
 import os
 import pickle
 import time
+import pandas as pd
 
 
 # testcase.py
@@ -357,6 +358,8 @@ class NewTestcaseV2:
             param = NewTestcaseV2._get_baseline_case(n_orders=35)
         elif case_id == 16:
             param = NewTestcaseV2._get_baseline_case(n_orders=40)
+        elif case_id == 999:
+            param = NewTestcaseV2._get_company_case()
         else:
             raise ValueError(f"Unknown case_id: {case_id}")
 
@@ -366,6 +369,87 @@ class NewTestcaseV2:
 
         with open(save_file_path, "wb") as f:
             pickle.dump(param, f, pickle.HIGHEST_PROTOCOL)
+        return param
+
+    @staticmethod
+    def _get_company_case():
+        df = pd.read_csv(
+            os.path.join(os.path.dirname(__file__), "company_instance.csv")
+        )
+        n_stations = 7
+        n_orders = len(df)
+        n_periods = 100
+        minute_per_period = 480
+        I = range(n_orders)
+        S = range(n_stations)
+
+        param = {
+            "n_orders": n_orders,
+            "n_stations": n_stations,
+            "n_periods": n_periods,
+            "minute_per_period": minute_per_period,
+            "D": {
+                i: df["order_deadline"][i] * 480 for i in I
+            },  # Different due date in minutes for each order
+            "R": {
+                (i, s): df["window_count"][i] * 10 for i in I for s in S
+            },  # Means how much time would it need to complete i-th order at s-th station in minutes
+            "A": {
+                (i, s): 5 for i in I for s in S
+            },  # Means the step up time in minutes for i-th order at s-th station
+            "alpha": 1.0,  # Weight for early delivery penalty
+            "beta": 1.0,  # Weight for late delivery penalty
+            "P_penalty": {i: 1 for i in I},  # Penalty for early delivery
+            "Q_penalty": {i: 1 for i in I},  # Penalty for late delivery
+            "delta": [
+                0,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+            ],  # can directly transfer to next stage is delta[s] == 0
+            "machine_groups": [[0, 1], [2, 3], [4], [5], [6]],
+            "H": {g: 40 for g in range(5)},  # Capacity of each machine group
+            "K": {(i, s): df["window_count"][i] * 0.2 for i in I for s in S},
+            # Means how much space would it take to store i-th order at s-th station
+            "M_val": minute_per_period,  # Big M value for binary indicator
+        }
+
+        # Technical constraints
+
+        small_value = 1e-6
+
+        for i in I:
+            if i % 4 == 0:
+                param["R"][(i, 0)] = small_value
+                param["R"][(i, 2)] = small_value
+                param["A"][(i, 0)] = 0
+                param["A"][(i, 2)] = 0
+                param["K"][(i, 0)] = 0
+                param["K"][(i, 2)] = 0
+            elif i % 4 == 1:
+                param["R"][(i, 1)] = small_value
+                param["R"][(i, 2)] = small_value
+                param["A"][(i, 1)] = 0
+                param["A"][(i, 2)] = 0
+                param["K"][(i, 1)] = 0
+                param["K"][(i, 2)] = 0
+            elif i % 4 == 2:
+                param["R"][(i, 0)] = small_value
+                param["R"][(i, 3)] = small_value
+                param["A"][(i, 0)] = 0
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 0)] = 0
+                param["K"][(i, 3)] = 0
+            elif i % 4 == 3:
+                param["R"][(i, 1)] = small_value
+                param["R"][(i, 3)] = small_value
+                param["A"][(i, 1)] = 0
+                param["A"][(i, 3)] = 0
+                param["K"][(i, 1)] = 0
+                param["K"][(i, 3)] = 0
         return param
 
     @staticmethod
